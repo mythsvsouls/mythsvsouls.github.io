@@ -125,3 +125,16 @@ th { color: var(--gold-soft); font-family: var(--font-title); font-weight: 600; 
 
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 26px 0 40px; color: var(--muted); font-size: 0.92rem; text-align: center; }
+
+/* screenshots and boss voices (2026-11-28) */
+.gallery { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.gallery figure { margin: 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.gallery a { display: block; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .25s ease; }
+.gallery a:hover img { transform: scale(1.03); }
+.gallery figcaption { padding: 10px 14px; color: var(--muted); font-size: 0.92rem; }
+.voices { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.voice { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+.voice h3 { margin-bottom: 0.3em; }
+.voice q { display: block; color: var(--muted); font-style: italic; margin-bottom: 10px; }
+.voice audio { width: 100%; }
