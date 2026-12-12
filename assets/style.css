@@ -335,7 +335,6 @@ body::before {
   content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background: url("bg-world.jpg") center / cover no-repeat;
   opacity: 0.32;
-  animation: bgdrift 60s ease-in-out infinite alternate;
 }
 body::after {
   content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
@@ -344,5 +343,3 @@ body::after {
     radial-gradient(900px 600px at 92% 70%, rgba(63, 138, 224, 0.10), transparent 70%),
     radial-gradient(ellipse at center, transparent 45%, rgba(8, 8, 13, 0.7) 100%);
 }
-@keyframes bgdrift { from { transform: scale(1.04) translate(-1%, 0); } to { transform: scale(1.1) translate(1%, -1%); } }
-@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
