@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to Play | Myths-V-Souls</title>
-<meta name="description" content="How to start playing Myths-V-Souls.">
+<meta name="description" content="How to start playing Myths-V-Souls - and how to become a tester.">
 <link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>Myths-V-Souls</span></a>
@@ -17,61 +21,79 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="classes.html">Classes</a></li>
       <li><a href="world.html">World &amp; Story</a></li>
+      <li><a href="places.html">Caves &amp; Towns</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="news.html">News</a></li>
       <li><a href="play.html" aria-current="page">How to Play</a></li>
     </ul></nav>
   </div>
 </header>
 
-<main>
-  <section>
+<main id="main">
+  <section class="hero page">
+    <canvas aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1>How to play</h1>
-      <p class="note fire"><b>The server is not open to the public yet.</b> Myths-V-Souls is in development and testing.
-        The game download and server address will be posted here when it opens.</p>
+      <span class="eyebrow">Join us</span>
+      <h1><span class="split-title">How to play</span></h1>
+      <p class="tagline">Myths-V-Souls is in testing - and testers are wanted now.</p>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="wrap">
-      <h2>When the server opens</h2>
+      <div class="cta">
+        <h2>Become a tester</h2>
+        <p class="lead">The server is not open to the public yet. We are looking for testers to explore, break things and help shape the game.
+          Look for <b>Myths-V-Souls</b> on the LOMCN forums. The game download and server details will be posted here when the server opens.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Getting started</h2>
       <ol class="steps">
-        <li><b>Download the game client</b> from this page and unpack it to a folder of your choice.</li>
-        <li><b>Run the client</b> and create an account on the login screen.</li>
+        <li><b>Get the game client</b> and run the launcher - it keeps your game up to date on its own.</li>
+        <li><b>Create an account</b> on the login screen.</li>
         <li><b>Create a character.</b> Pick one of eight classes - see the <a href="classes.html">Classes</a> page.</li>
-        <li><b>Start in the Starter Village.</b> Speak to the Village Guide; the quests lead you from there.</li>
+        <li><b>Start in the Starter Village.</b> Speak to the Village Guide; the story leads you from there.</li>
       </ol>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="wrap">
-      <h2>Handy keys</h2>
+      <h2>Handy keys &amp; buttons</h2>
       <div class="grid">
         <div class="card"><h3>I</h3><p>Your bag.</p></div>
         <div class="card"><h3>C</h3><p>Your character.</p></div>
+        <div class="card"><h3>Q</h3><p>Your quests, in the blue quest box.</p></div>
+        <div class="card"><h3>B</h3><p>The World Portal - every region on one illustrated map.</p></div>
         <div class="card"><h3>H</h3><p>Help.</p></div>
-        <div class="card"><h3>B</h3><p>The full map of the area you are in.</p></div>
+        <div class="card"><h3>Map button</h3><p>Under the minimap: a parchment map of where you are.</p></div>
+        <div class="card"><h3>Rebirth button</h3><p>The round button beside your level, from level 150.</p></div>
+        <div class="card"><h3>Swords &amp; trophy</h3><p>The Champion contest and its leaderboard.</p></div>
       </div>
-      <p class="note">Keep health and mana potions on your belt; the Starter Village shop beside the safe zone sells both.
-        Check an item's class, level and gender before equipping it. Lost? Every town has a notice board telling you who is there and where the roads lead.
-        The round button beside your level opens Rebirth.</p>
+      <p class="note" style="margin-top:18px">Keep health and mana potions on your belt; the Starter Village shop beside the safe zone sells both.
+        Check an item's class, level and gender before equipping it. Lost? Every town has a notice board telling you who is there and where the roads lead.</p>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="wrap">
       <h2>Server facts</h2>
       <div class="table-scroll">
       <table>
         <tbody>
-          <tr><th>Experience rate</th><td>1x</td></tr>
+          <tr><th>Experience rate</th><td>3x - a long, rewarding climb</td></tr>
           <tr><th>Drop rate</th><td>1x</td></tr>
           <tr><th>Level cap</th><td>500</td></tr>
           <tr><th>Classes</th><td>Warrior, Wizard, Taoist, Assassin, Archer, Monk, Necromancer, ShapeShifter</td></tr>
-          <tr><th>Starting town</th><td>Starter Village, then Bichon Province</td></tr>
-          <tr><th>Story</th><td>180 quests, level 1 to 190</td></tr>
-          <tr><th>Rebirth</th><td>10 ranks, from level 150</td></tr>
+          <tr><th>World</th><td>709 maps, 1,175 kinds of monster, 141 bosses, 3,373 items</td></tr>
+          <tr><th>Story</th><td>218 quests, level 1 to 190</td></tr>
+          <tr><th>Rebirth</th><td>10 ranks from level 150, with 5x catch-up EXP</td></tr>
           <tr><th>Underworld</th><td>From level 65, through the Myths Portal in Bichon</td></tr>
+          <tr><th>End game</th><td>The Lords' Room at 190, the Ultimate Quest, the weekly Champion contest</td></tr>
           <tr><th>Festival Town</th><td>By the Festival Ferryman in Bichon - free</td></tr>
           <tr><th>Game base</th><td>Crystal 2.3 Evolution (Legend of Mir 2)</td></tr>
         </tbody>
@@ -83,8 +105,9 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>Myths-V-Souls &middot; a Legend of Mir 2 server built on Crystal 2.3 Evolution.</p>
-    <p>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p>
+    <div><h4>Myths-V-Souls</h4><p>A Legend of Mir 2 server built on Crystal 2.3 Evolution.<br>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="classes.html">Classes</a></li><li><a href="world.html">World &amp; Story</a></li><li><a href="places.html">Caves &amp; Towns</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="features.html">Features</a></li><li><a href="news.html">News</a></li><li><a href="play.html">How to Play</a></li></ul></div>
   </div>
 </footer>
 </body>

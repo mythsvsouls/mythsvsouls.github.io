@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Myths-V-Souls | Legend of Mir 2 - Crystal 2.3 Evolution</title>
-<meta name="description" content="Myths-V-Souls: a Legend of Mir 2 world with eight classes, a 180-quest storyline, rebirth, voiced bosses, the Underworld and new realms.">
+<meta name="description" content="Myths-V-Souls: a Legend of Mir 2 world with eight classes, a 218-quest story, rebirth, Lords, a Champion contest, house rental, voiced bosses, the Underworld and new realms.">
+<meta property="og:title" content="Myths-V-Souls - Fire against ice. Myth against soul.">
+<meta property="og:description" content="A Legend of Mir 2 world: eight classes, 709 maps, 141 bosses, rebirth, Lords and a weekly Champion contest.">
+<meta property="og:image" content="https://mythsvsouls.github.io/assets/logo.png">
 <link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>Myths-V-Souls</span></a>
@@ -17,75 +24,132 @@
       <li><a href="index.html" aria-current="page">Home</a></li>
       <li><a href="classes.html">Classes</a></li>
       <li><a href="world.html">World &amp; Story</a></li>
+      <li><a href="places.html">Caves &amp; Towns</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="news.html">News</a></li>
       <li><a href="play.html">How to Play</a></li>
     </ul></nav>
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
+    <canvas aria-hidden="true"></canvas>
     <div class="wrap">
       <img class="logo" src="assets/logo.png" alt="Myths-V-Souls - Legend of Mir 2">
+      <div class="status-pill"><span class="dot"></span> In testing &middot; testers wanted</div>
       <h1><span class="split-title">Fire against ice. Myth against soul.</span></h1>
-      <p class="tagline">A Legend of Mir 2 world built on Crystal 2.3 Evolution: eight classes, a story that starts in your first village,
-        a living Underworld, and new realms waiting beyond it.</p>
+      <p class="tagline">A Legend of Mir 2 world built on Crystal 2.3 Evolution. Eight classes, a story that starts in your own village,
+        bosses that talk back, a living Underworld - and Lords waiting at the very top.</p>
       <div class="buttons">
-        <a class="btn primary" href="play.html">How to play</a>
+        <a class="btn primary" href="play.html">Start your legend</a>
+        <a class="btn" href="#magic">See the magic</a>
         <a class="btn" href="classes.html">Choose your class</a>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="wrap">
-      <h2>The world in numbers</h2>
-      <div class="grid">
-        <div class="card"><h3>541 maps</h3><p>Classic Mir provinces, the Underworld, eight realms, Festival Town and its beach.</p></div>
-        <div class="card"><h3>801 kinds of monster</h3><p>Over 100,000 monsters on nearly 9,950 spawn points, with 110 bosses to hunt.</p></div>
-        <div class="card"><h3>3,205 items</h3><p>From your first village kit to realm gear at level 190, plus pets and pet eggs.</p></div>
-        <div class="card"><h3>180 story quests</h3><p>One storyline from the Starter Village at level 1 to the frozen dragon at level 190.</p></div>
-        <div class="card"><h3>8 classes, 189 skills</h3><p>Including two new classes: the Necromancer and the ShapeShifter.</p></div>
-        <div class="card"><h3>Level cap 500</h3><p>Classic rates: 1x experience and 1x drops. Rebirth from level 150.</p></div>
+      <div class="stats">
+        <div class="stat"><b data-count="709">709</b><span>maps to explore</span></div>
+        <div class="stat"><b data-count="1175">1,175</b><span>kinds of monster</span></div>
+        <div class="stat"><b data-count="141">141</b><span>bosses to hunt</span></div>
+        <div class="stat"><b data-count="3373">3,373</b><span>items</span></div>
+        <div class="stat"><b data-count="218">218</b><span>quests</span></div>
+        <div class="stat"><b data-count="222">222</b><span>skills over 8 classes</span></div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="magic" class="reveal">
     <div class="wrap">
-      <h2>What makes it different</h2>
-      <div class="grid">
-        <div class="card fire"><h3>A real start</h3><p>You begin in the Starter Village with a hound companion that fights at your side, pass your class trial, earn your first class kit, then take the road to Bichon.</p></div>
-        <div class="card ice"><h3>Two new classes</h3><p>The <b>Necromancer</b> raises skeletons, ghouls and a Bone Lord, curses and drains its enemies. The <b>ShapeShifter</b> becomes a Tiger, Spider, Stag, Brute, Demon or Seraph - or borrows a Warrior, Wizard, Assassin or Archer form. Both learn their spells from books.</p></div>
-        <div class="card fire"><h3>Bosses with a voice</h3><p>Every one of the 115 bosses has its own personality: a greeting, taunts, lines as it weakens and last words, spoken aloud and shown across the top of your screen. Realm bosses mark the ground before they strike, raise shields and summon guards.</p></div>
-        <div class="card ice"><h3>Rebirth</h3><p>Reach level 150 and be reborn at level 1 - keeping your gear, skills and gold - for a permanent bonus to EXP, health, mana and power, a glowing aura and a title. Ten ranks, from the button beside your level.</p></div>
-        <div class="card fire"><h3>Festival Town and pets</h3><p>Earn festival tokens on the wheel, the dice and the daily gift, race your pet at the Festival Racetrack, buy and sell pets at the Pet Market, fish on Festival Beach, and raise your pet's Bond through four stages.</p></div>
-        <div class="card ice"><h3>The Underworld</h3><p>Eight Underworld towns from level 65 to 89, a harbour and a haunted ghost ship, and a chain of boss dungeons all the way to the Horned Throne at level 150.</p></div>
-        <div class="card fire"><h3>Realms beyond</h3><p>Eight realms from level 151 to 190: dragons, drowned kingdoms, infernal forges and frozen citadels - each opening as you reach its level.</p></div>
-        <div class="card ice"><h3>A world that feels alive</h3><p>Story scenes show the people who give you each quest, guards escort you through the streets, every town has a notice board, and the weather changes on its own - with rain and wind you can hear.</p></div>
+      <span class="eyebrow">Straight from the game</span>
+      <h2>Spells that light up the screen</h2>
+      <p class="lead">Every animation here is taken from the Myths-V-Souls game files - the same effects you cast in game.</p>
+      <div class="clips">
+        <figure class="clip ice"><img src="assets/clips/ice-storm.webp" alt="Ice Storm spell effect" loading="lazy"><figcaption><b>Ice Storm</b><span>Wizard</span></figcaption></figure>
+        <figure class="clip fire"><img src="assets/clips/meteor-strike.webp" alt="Meteor Strike spell effect" loading="lazy"><figcaption><b>Meteor Strike</b><span>Wizard</span></figcaption></figure>
+        <figure class="clip ice"><img src="assets/clips/blizzard.webp" alt="Blizzard spell effect" loading="lazy"><figcaption><b>Blizzard</b><span>Wizard</span></figcaption></figure>
+        <figure class="clip fire"><img src="assets/clips/flame-field.webp" alt="Flame Field spell effect" loading="lazy"><figcaption><b>Flame Field</b><span>Wizard</span></figcaption></figure>
+        <figure class="clip gold"><img src="assets/clips/mass-healing.webp" alt="Mass Healing spell effect" loading="lazy"><figcaption><b>Mass Healing</b><span>Taoist</span></figcaption></figure>
+        <figure class="clip ice"><img src="assets/clips/thunder-storm.webp" alt="Thunder Storm spell effect" loading="lazy"><figcaption><b>Thunder Storm</b><span>Wizard</span></figcaption></figure>
+        <figure class="clip gold"><img src="assets/clips/lord-gravity-well.webp" alt="Lord skill Gravity Well" loading="lazy"><figcaption><b>Gravity Well</b><span>Lord skill</span></figcaption></figure>
+        <figure class="clip fire"><img src="assets/clips/lord-time-fold.webp" alt="Lord skill Time Fold" loading="lazy"><figcaption><b>Time Fold</b><span>Lord skill</span></figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
+    <div class="wrap">
+      <span class="eyebrow ice">Your journey</span>
+      <h2>From a village bell to the Lords' Room</h2>
+      <div class="road">
+        <div><b>1</b><strong>Starter Village</strong><span>hound, class trial, first kit</span></div>
+        <div><b>3</b><strong>Bichon</strong><span>the story begins</span></div>
+        <div><b>20</b><strong>Frozen Souls</strong><span>Winterhaven's winter</span></div>
+        <div><b>30</b><strong>Forgotten Kingdom</strong><span>the Hollow Crown</span></div>
+        <div><b>65</b><strong>Underworld</strong><span>8 towns, 35 boss dungeons</span></div>
+        <div><b>150</b><strong>Rebirth</strong><span>10 ranks, auras, titles</span></div>
+        <div><b>151</b><strong>The Realms</strong><span>8 realms to 190</span></div>
+        <div><b>190</b><strong>Lords' Room</strong><span>8 Lords, 24 Lord skills</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <span class="eyebrow">New this month</span>
+      <h2>What's new in Myths-V-Souls</h2>
+      <div class="grid">
+        <div class="card gold"><span class="icon">&#128081;</span><span class="tag new">New</span><h3>The Lords</h3><p>Eight Lords - one for every class - wait in the Lords' Room at level 190. Beat them for Soul Shards and learn 24 new Lord skills.</p><a class="more" href="features.html#lords">Meet the Lords &rarr;</a></div>
+        <div class="card fire"><span class="icon">&#9876;</span><span class="tag new">New</span><h3>Champion contest</h3><p>A weekly season: fight an AI fighter built from your own level and stats, or challenge real players. Top three win gold, a chest and the [Champion] title.</p><a class="more" href="features.html#champion">Enter the arena &rarr;</a></div>
+        <div class="card ice"><span class="icon">&#10052;</span><span class="tag new">New</span><h3>Frozen Souls &amp; the Forgotten Kingdom</h3><p>Two new lands with their own stories, gear sets, nine new skills and the bosses Queen Iskavara and King Arvath.</p><a class="more" href="world.html#new-lands">Explore them &rarr;</a></div>
+        <div class="card gold"><span class="icon">&#127968;</span><span class="tag new">New</span><h3>Rent a house</h3><p>Your own garden, house, cellar and a ten-floor training temple - with a Butler, a shop, a crafting bench and guild sharing.</p><a class="more" href="features.html#houses">See the houses &rarr;</a></div>
+        <div class="card fire"><span class="icon">&#128293;</span><span class="tag new">New</span><h3>Advanced caves</h3><p>Bring a boss's heart to the Advanced Gate and enter a copy of the whole cave - every monster and boss twice as strong, for twice the EXP.</p><a class="more" href="places.html#advanced">Dare to enter &rarr;</a></div>
+        <div class="card ice"><span class="icon">&#128172;</span><span class="tag new">New</span><h3>Bosses with moods</h3><p>Some bosses talk before they fight. Be polite and one may hand you a job. Be rude - and it may vanish and send its twin after you.</p><a class="more" href="features.html#bosses">Mind your manners &rarr;</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <span class="eyebrow ice">Monsters in HD</span>
+      <h2>116 monsters, redrawn in HD</h2>
+      <p class="lead">The classic monsters of Mir, brought back sharper and with new detail - some with a whole new look.</p>
+      <div class="clips monsters">
+        <figure class="clip fire"><img src="assets/clips/wooma-taurus.webp" alt="Wooma Taurus in HD" loading="lazy"><figcaption><b>Wooma Taurus</b><span>Wooma Temple</span></figcaption></figure>
+        <figure class="clip fire"><img src="assets/clips/dark-devil.webp" alt="Dark Devil in HD" loading="lazy"><figcaption><b>Dark Devil</b><span>Black Dragon Dungeon</span></figcaption></figure>
+        <figure class="clip ice"><img src="assets/clips/manectric-king.webp" alt="Manectric King in HD" loading="lazy"><figcaption><b>Manectric King</b><span>Ice Hell</span></figcaption></figure>
+        <figure class="clip gold"><img src="assets/clips/minotaur-king.webp" alt="Minotaur King in HD" loading="lazy"><figcaption><b>Minotaur King</b><span>Prajna Temple</span></figcaption></figure>
+        <figure class="clip fire"><img src="assets/clips/red-thunder-zuma.webp" alt="Red Thunder Zuma in HD" loading="lazy"><figcaption><b>Red Thunder Zuma</b><span>Zuma Temple</span></figcaption></figure>
+        <figure class="clip ice"><img src="assets/clips/bone-lord.webp" alt="Bone Lord in HD" loading="lazy"><figcaption><b>Bone Lord</b><span>Prajna Stone Cave</span></figcaption></figure>
+      </div>
+      <p class="center"><a class="btn" href="places.html#monsters">See more monsters</a></p>
+    </div>
+  </section>
+
+  <section class="reveal">
     <div class="wrap">
       <h2>Screenshots</h2>
       <div class="gallery">
         <figure><a href="assets/screens/character-select.jpg"><img src="assets/screens/character-select.jpg" alt="The Myths-V-Souls character select screen" loading="lazy"></a><figcaption>Choose your hero</figcaption></figure>
         <figure><a href="assets/screens/starter-village.jpg"><img src="assets/screens/starter-village.jpg" alt="Rain over the Starter Village" loading="lazy"></a><figcaption>Rain over the Starter Village</figcaption></figure>
         <figure><a href="assets/screens/cherry-blossom-fields.jpg"><img src="assets/screens/cherry-blossom-fields.jpg" alt="Cherry blossom fields in Bichon Province" loading="lazy"></a><figcaption>The cherry blossom fields of Bichon</figcaption></figure>
+        <figure><a href="assets/screens/house-garden.jpg"><img src="assets/screens/house-garden.jpg" alt="The garden of a rented house" loading="lazy"></a><figcaption>Your own garden - rent a house</figcaption></figure>
         <figure><a href="assets/screens/quest-scroll.jpg"><img src="assets/screens/quest-scroll.jpg" alt="A townsperson speaking on a parchment scroll" loading="lazy"></a><figcaption>Every townsperson speaks on parchment</figcaption></figure>
-        <figure><a href="assets/screens/merchant-diana.jpg"><img src="assets/screens/merchant-diana.jpg" alt="Merchant Diana's portrait and shop" loading="lazy"></a><figcaption>Merchants with their own portraits</figcaption></figure>
-        <figure><a href="assets/screens/merchant-vigent.jpg"><img src="assets/screens/merchant-vigent.jpg" alt="A weapon merchant's shop list" loading="lazy"></a><figcaption>Shops on a scroll</figcaption></figure>
-        <figure><a href="assets/screens/town-map.jpg"><img src="assets/screens/town-map.jpg" alt="The map of Bichon Province with its people listed" loading="lazy"></a><figcaption>Town maps list everyone you can visit</figcaption></figure>
         <figure><a href="assets/screens/world-portal.jpg"><img src="assets/screens/world-portal.jpg" alt="The illustrated World Portal map" loading="lazy"></a><figcaption>The World Portal</figcaption></figure>
+        <figure><a href="assets/screens/merchant-diana.jpg"><img src="assets/screens/merchant-diana.jpg" alt="Merchant Diana's portrait and shop" loading="lazy"></a><figcaption>Merchants with their own portraits</figcaption></figure>
+        <figure><a href="assets/screens/town-map.jpg"><img src="assets/screens/town-map.jpg" alt="The map of Bichon Province with its people listed" loading="lazy"></a><figcaption>Town maps list everyone you can visit</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <section>
+  <section id="voices" class="reveal">
     <div class="wrap">
+      <span class="eyebrow">Turn your sound on</span>
       <h2>Hear the bosses</h2>
-      <p class="lead">Every boss has its own voice. In the game the player's name is spoken on screen; these recordings say "traveller".</p>
+      <p class="lead">Every boss has its own voice - a greeting, taunts, lines as it weakens and last words. In game it speaks your name; these say "traveller".</p>
       <div class="voices">
         <div class="voice"><h3>Varg, the Horned Overlord</h3><q>The prisoner's champion stands before you. Turn back, traveller.</q><audio controls preload="none" src="assets/audio/varg.mp3"></audio></div>
         <div class="voice"><h3>Hydrava, the Deep Queen</h3><q>The Hydra Depths hold the Sovereign's water. Drink, if you dare.</q><audio controls preload="none" src="assets/audio/hydrava.mp3"></audio></div>
@@ -97,57 +161,43 @@
     </div>
   </section>
 
-  <section class="news">
+  <section class="news reveal">
     <div class="wrap">
-      <h2>News</h2>
+      <div class="section-head"><h2>Latest news</h2><a class="btn" href="news.html">All news</a></div>
       <article>
-        <time datetime="2026-11-28">28 November 2026</time>
-        <h3>Rebirth, boss voices and new spell books</h3>
-        <p>Reach level 150 and press the new Rebirth button beside your level: start again at level 1, keep everything, and grow stronger with every one of ten ranks.
-          All 115 bosses now have their own personality and voice, shown across the top of the screen. ShapeShifters and Necromancers learn their spells from books -
-          the early ones are sold in the libraries, the later ones drop from monsters and bosses. Rain and wind now have sound, every town has a notice board,
-          and Reedwater has been rebuilt with a harbour and a four-deck ghost ship.</p>
+        <time datetime="2026-12-12">12 December 2026</time>
+        <h3>Every cave has its boss</h3>
+        <p>The Bone Lord now rules the Korean Bone mines and the Tucson General guards Red Cavern. Master DragonYang has moved into the new Chieftain's Grove at level 70 - and he always drops potions and treasure.</p>
       </article>
       <article>
-        <time datetime="2026-11-27">27 November 2026</time>
-        <h3>Festival Town, pets and the open realms</h3>
-        <p>Festival Town is open: daily tokens, the wheel and dice, pet races, a Pet Market and fishing on Festival Beach. Pets now grow through Bond stages,
-          and bosses can drop pet eggs. The eight realms beyond the Underworld are now open, each from its own level.</p>
+        <time datetime="2026-12-11">11 December 2026</time>
+        <h3>Two new stories, gear sets and skills</h3>
+        <p>Frozen Souls and the Forgotten Kingdom now have their full stories, a Frozen Souls armour set, a Frost Resistance Elixir, nine new skills and new boss fights. Buffs now keep their time when you log out.</p>
       </article>
       <article>
-        <time datetime="2026-11-26">26 November 2026</time>
-        <h3>The Necromancer arrives</h3>
-        <p>The Witch has made way for the Necromancer: fifteen spells of bone, plague and curses, and an army of minions from a single skeleton to the Army of the Dead.</p>
+        <time datetime="2026-12-09">9 December 2026</time>
+        <h3>The Lords arrive</h3>
+        <p>The Lords' Room opens three times a day at level 190. Eight Lords, 24 Lord skills, Soul Shards - and the Ultimate Quest with its own pet, the Ultimate Pet Lord.</p>
       </article>
-      <article>
-        <time datetime="2026-11-22">22 November 2026</time>
-        <h3>The Starter Village opens</h3>
-        <p>New characters now begin in the Starter Village. Meet the Village Guide, get your hound from the Pet Keeper, pass your class trial
-          at the training ground, collect your class kit and take the road to Bichon, where Assistant Jane is waiting.</p>
-      </article>
-      <article>
-        <time datetime="2026-11-22">22 November 2026</time>
-        <h3>Bosses find their voice</h3>
-        <p>Bosses now speak, taunt and fight in phases. The Abyssal Kingdom, Infernal Realm and Frozen Dominion bosses each have their own scripted fight.</p>
-      </article>
-      <article>
-        <time datetime="2026-11-22">22 November 2026</time>
-        <h3>The ShapeShifter, remade</h3>
-        <p>24 new skills and six creature forms: the swift Tiger, the venomous Spider, the leaping Stag, the mighty Brute (huge power for just 20 seconds), the life-stealing Demon and the healing Seraph. Its own shape now fights with Thorn Lash, Rootbind and a Spirit Wolf, and the four class forms each lend four skills.</p>
-      </article>
-      <article>
-        <time datetime="2026-11-21">21 November 2026</time>
-        <h3>The ShapeShifter arrives</h3>
-        <p>A new class that heals and summons in its own shape, then becomes a Warrior, Assassin, Wizard or Archer for a minute at a time.</p>
-      </article>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <div class="cta">
+        <h2>Ready to write your legend?</h2>
+        <p class="lead">Myths-V-Souls is in testing. Testers are wanted now - and when the server opens, the download will be on the How to Play page.</p>
+        <div class="buttons"><a class="btn primary" href="play.html">How to play</a><a class="btn" href="features.html">All features</a></div>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>Myths-V-Souls &middot; a Legend of Mir 2 server built on Crystal 2.3 Evolution.</p>
-    <p>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p>
+    <div><h4>Myths-V-Souls</h4><p>A Legend of Mir 2 server built on Crystal 2.3 Evolution.<br>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="classes.html">Classes</a></li><li><a href="world.html">World &amp; Story</a></li><li><a href="places.html">Caves &amp; Towns</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="features.html">Features</a></li><li><a href="news.html">News</a></li><li><a href="play.html">How to Play</a></li></ul></div>
   </div>
 </footer>
 </body>

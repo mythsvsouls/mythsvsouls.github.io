@@ -4,11 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>World &amp; Story | Myths-V-Souls</title>
-<meta name="description" content="The story, the Underworld and the realms of Myths-V-Souls.">
+<meta name="description" content="The saga of Myths-V-Souls: the Five Seals, the Black Hand, the Underworld Sovereign, the eight realms, the Hollow Crown and the Eternal Winter.">
 <link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>Myths-V-Souls</span></a>
@@ -17,64 +21,210 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="classes.html">Classes</a></li>
       <li><a href="world.html" aria-current="page">World &amp; Story</a></li>
+      <li><a href="places.html">Caves &amp; Towns</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="news.html">News</a></li>
       <li><a href="play.html">How to Play</a></li>
     </ul></nav>
   </div>
 </header>
 
-<main>
-  <section>
+<main id="main">
+  <section class="hero page">
+    <canvas aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1>The story</h1>
-      <p class="lead">A cracked bell rings under your village, and every morning the fields of Bichon are dusted with grey ash. Five Seals were made long ago
-        to hold something beneath Mir - and the Black Hand is stealing them, one shard at a time. One storyline of 180 quests follows them from your first village
-        to the Underworld's Horned Throne and the realms beyond.</p>
-      <ul class="timeline">
-        <li><b>Prologue - The Starter Village</b> (level 1): a bell under the village, a companion for the road, and your class trial.</li>
-        <li><b>Chapter 1 - A Bell Beneath the Ash</b> (level 3)</li>
-        <li><b>Chapter 2 - The Road That Remembers</b> (level 12)</li>
-        <li><b>Chapter 3 - A Light in the Dead Mines</b> (level 18)</li>
-        <li><b>Chapter 4 - The First Broken Seal</b> (level 26)</li>
-        <li><b>Chapter 5 - Whispers at the Five Paths</b> (level 31)</li>
-        <li><b>Chapter 6 - The Guardian's Oath</b> (level 35)</li>
-        <li><b>Chapter 7 - The Mirror Sanctum</b> (level 39)</li>
-        <li><b>Chapter 8 - Names Stolen from the Dead</b> (level 43)</li>
-        <li><b>Chapter 9 - The Tide of Cinders</b> (level 48)</li>
-        <li><b>Chapter 10 - Dragon's Spine</b> (level 54)</li>
-        <li><b>Chapter 11 - The Ashen Regent</b> (level 60)</li>
-        <li><b>Chapter 12 - A Voice at the Gate</b> (level 65): into the Underworld.</li>
-        <li><b>Chapter 13 - Embers Below</b> (level 72)</li>
-        <li><b>Chapter 14 - The Keep's Last Oath</b> (level 86)</li>
-        <li><b>Chapter 15 - The Deep Roads</b> (level 99)</li>
-        <li><b>Chapter 16 - The Veiled Passage</b> (level 114)</li>
-        <li><b>Chapter 17 - The Underworld Sovereign</b> (level 135): the road to the Horned Throne - and a choice you cannot take back.</li>
-        <li><b>The realms</b> (level 151-190): the Forgotten Dragon, the Eclipse, Skyfall, the Aurelian Reach, the Ashen Covenant, the Abyssal Kingdom, the Infernal Realm and the Frozen Dominion.</li>
+      <span class="eyebrow">The saga of Myths-V-Souls</span>
+      <h1><span class="split-title">A bell rings beneath the ash</span></h1>
+      <p class="tagline">Five Seals were laid across Mir long ago, to lock something under the world. Now a cracked bell rings in the night,
+        grey ash falls on the fields of Bichon - and someone is breaking the Seals, one shard at a time.</p>
+      <ul class="chips">
+        <li><a href="#part1">Part I - The Five Seals</a></li>
+        <li><a href="#part2">Part II - The Underworld</a></li>
+        <li><a href="#part3">Part III - The Realms</a></li>
+        <li><a href="#new-lands">Tales of the North</a></li>
+        <li><a href="#underworld">Underworld guide</a></li>
       </ul>
-      <p class="note">Some story quests have an escort: a guard walks you through the streets to the place you need to reach.</p>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b>218</b><span>quests in all</span></div>
+        <div class="stat"><b>17</b><span>chapters + 8 realm tales</span></div>
+        <div class="stat"><b>1 &rarr; 190</b><span>one story, every level</span></div>
+        <div class="stat"><b>2</b><span>new northern tales</span></div>
+      </div>
+      <p class="note gold" style="margin-top:18px"><b>One story, start to finish.</b> Every quest leads to the next. Townspeople speak on parchment scrolls with their own portraits,
+        guards walk you through the streets, and at the biggest moments <b>you choose</b> - help, refuse, bargain or fight - and the world remembers.</p>
+    </div>
+  </section>
+
+  <!-- ================= PART I ================= -->
+  <section id="part1">
+    <div class="wrap">
+      <div class="part-head reveal"><span class="part-num">I</span><div><span class="eyebrow">Part one &middot; levels 1-65</span><h2>The Five Seals</h2>
+        <p class="lead">From a sleepy village to the gates of the Underworld: follow the ash, find the five shrines, and learn the name of the Black Hand.</p></div></div>
+
+      <div class="saga">
+        <article class="chapter reveal"><span class="ch">Prologue</span><span class="lv">Lv 1-2</span><h3>The Starter Village</h3>
+          <p>You wake in the Starter Village after a sleepless night. Nobody here owns a bell - yet one rang under the ground. Take a hound from the Pet Keeper, pass your class trial and collect your first kit before the road to Bichon opens.</p>
+          <blockquote>"A cracked bell rang under the ground last night. No one here owns a bell, and no one has ever found one."<cite>- The Village Guide</cite></blockquote></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 1</span><span class="lv">Lv 3-12</span><h3>A Bell Beneath the Ash</h3>
+          <p>Three nights of bells, and every morning the fields of Bichon are dusted with grey ash. Assistant Jane sends you through the Border Village - the library, the watch, the forge - until the alchemist names the ash for what it is.</p>
+          <blockquote>"Someone is breaking them, traveller, and the first one has gone dark."<cite>- Assistant Jane</cite></blockquote></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 2</span><span class="lv">Lv 12-18</span><h3>The Road That Remembers</h3>
+          <p>A courier from the western watch never arrived. Follow his trail down the Mongchon road and into Serpent Valley, where his last dispatch names the five shrines that guard the Seals - and a black mark on the hands of those hunting them.</p>
+          <blockquote>"Five shrines: the Dead Mines, Wooma, the Five Paths, the Stone Tomb and the Mirror Sanctum. Each guards a seal."<cite>- Assistant Jane</cite></blockquote></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 3</span><span class="lv">Lv 18-26</span><h3>A Light in the Dead Mines</h3>
+          <p>The miners of Serpent Valley stopped coming home. Hang ward lamps in the deep tunnels, burn back the ghouls, and find the blue cinder - and the map hidden beneath it.</p></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 4</span><span class="lv">Lv 26-31</span><h3>The First Broken Seal</h3>
+          <p>Earn a tiger mount, then storm Wooma Temple, whose guardians were set to protect the first Seal and have turned. Inside the broken Seal, an old name surfaces.</p>
+          <blockquote>"The Black Hand. My grandmother used that name to frighten children."<cite>- Assistant Jane</cite></blockquote></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 5</span><span class="lv">Lv 31-35</span><h3>Whispers at the Five Paths</h3>
+          <p>Where five old paths meet under Mongchon lies the second Seal. Walk the Insects' Way, the Centipede Road and the Oma Hold with MirGuide Peter's old rubbing as your guide.</p></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 6</span><span class="lv">Lv 35-38</span><h3>The Guardian's Oath</h3>
+          <p>In the Angled Stone Tomb an old warden swore never to leave his post. Fight through boars, moths and scorpions to the praying below - and keep a stubborn old man's oath alive.</p></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 7</span><span class="lv">Lv 39-43</span><h3>The Mirror Sanctum</h3>
+          <p>The thieves spoke of a "mirror" and a "sanctum". The trail leads through Zuma Temple to Prajna Island - and a mirror that shows the room as it was.</p>
+          <blockquote>"In it a man with a black hand lifts the fourth seal, and looks straight at you."<cite>- High Assassin Cloud</cite></blockquote></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 8</span><span class="lv">Lv 43-48</span><h3>Names Stolen from the Dead</h3>
+          <p>The man in the mirror wore a palace seal. Search the old rolls, the Zuma statues and the Black Dragon Dungeon to learn whose name he stole - and face the incarnated Zuma Taurus.</p></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 9</span><span class="lv">Lv 48-54</span><h3>The Tide of Cinders</h3>
+          <p>March with Captain Jerald's company on Red Valley, where the last Seal lies, and break the Black Hand's hired Minotaurs - all the way to their King.</p></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 10</span><span class="lv">Lv 54-60</span><h3>Dragon's Spine</h3>
+          <p>Ash is falling into the sea. Sail with Rupert past White Dragon Hill, climb Lamia's hill and the Oma Gorge, and fight the Oma King for the shards he guards.</p>
+          <blockquote>"The King held only an empty chest and a note: Sent ahead to the Regent."<cite>- Assistant Jane</cite></blockquote></article>
+
+        <article class="chapter reveal finale"><span class="ch">Chapter 11</span><span class="lv">Lv 60-65</span><h3>The Ashen Regent</h3>
+          <p>The leader of the Black Hand gathers four Seal-shards in the Dark Forest. In the Dead Forest the door under the world is already half open - and beyond the Snow Cavern lies the edge of everything you know.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PART II ================= -->
+  <section id="part2">
+    <div class="wrap">
+      <div class="part-head reveal"><span class="part-num ice">II</span><div><span class="eyebrow ice">Part two &middot; levels 65-150</span><h2>Into the Underworld</h2>
+        <p class="lead">Below Mir lies a second world of lakes, keeps and drowned temples. The shards went down here - and someone far deeper is waiting for them.</p></div></div>
+
+      <div class="saga">
+        <article class="chapter reveal"><span class="ch">Chapter 12</span><span class="lv">Lv 65-72</span><h3>A Voice at the Gate</h3>
+          <p>Gatekeeper Varn watched four shards pass his gate, carried by men with black hands. The roads below change every day; only Pathfinder Sela knows which still lead somewhere. First stop: the Frost Tyrant of the Frozen Maw.</p>
+          <blockquote>"So you're the one who followed the ash all the way here. Welcome to the edge of the world, traveller."<cite>- Gatekeeper Varn</cite></blockquote></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 13</span><span class="lv">Lv 72-85</span><h3>Embers Below</h3>
+          <p>Black Lake Haven, Frostmourne Rest, Iron Ward Fort: three towns, three false witnesses, and a furnace forging fake Seals. Follow the ledgers and silence the Cinder Queen.</p></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 14</span><span class="lv">Lv 86-98</span><h3>The Keep's Last Oath</h3>
+          <p>From Last Light Isle to the Sundered Keep, whose guard broke its oath for Black Hand gold. Win back the first true shard at the Throne of the Under - and learn who gave its king his crown.</p>
+          <blockquote>"Malakar was only a lord. His crown was a gift from someone far deeper: the Underworld Sovereign."<cite>- Gatekeeper Varn</cite></blockquote></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 15</span><span class="lv">Lv 99-112</span><h3>The Deep Roads</h3>
+          <p>Few have walked the roads to the Sovereign's court, and fewer came back. Briarhold, Mossgrave and Reedwater - Whisper Pass, Shell Deep, the Glass Vault and the Molten Behemoth.</p></article>
+
+        <article class="chapter reveal"><span class="ch">Chapter 16</span><span class="lv">Lv 114-133</span><h3>The Veiled Passage</h3>
+          <p>The Ashen Labyrinth shifts each time you look away. Cut through the Bone Witch, the Hydra Depths, the Ant Nest and the Frost Vault until the Mirror Maze finally shows the truth.</p></article>
+
+        <article class="chapter reveal finale"><span class="ch">Chapter 17</span><span class="lv">Lv 135-150</span><h3>The Underworld Sovereign</h3>
+          <p>Five great courts stand before the Horned Throne. At the very end an informant offers you the Black Hand's ledger - and <b>a choice you cannot take back</b>. Then Varg, the Horned Overlord, waits.</p>
+          <blockquote>"Rest, hero of the Five Seals."<cite>- Gatekeeper Varn</cite></blockquote></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PART III ================= -->
+  <section id="part3">
+    <div class="wrap">
+      <div class="part-head reveal"><span class="part-num gold">III</span><div><span class="eyebrow">Part three &middot; levels 151-190</span><h2>The Realms Beyond</h2>
+        <p class="lead">Past the Horned Throne lie lands nobody has mapped. Each realm ends where the next begins - from a forgotten dragon to the frozen heart of the world.</p></div></div>
+      <ol class="realm-road reveal">
+        <li class="fire"><b>151</b><div><h3>The Forgotten Dragon</h3><p>The dead court still serves its emperor in the Forgotten Citadel. The dragon's last breath blows east...</p></div></li>
+        <li class="ice"><b>156</b><div><h3>The Eclipse</h3><p>A crypt-lord at the Ashen Gate, and the Shadow Emperor on the Throne of Eclipse.</p></div></li>
+        <li class="fire"><b>161</b><div><h3>Skyfall</h3><p>Fallen angels raid the clouds; the Abyssal Rift splits the sky from below.</p></div></li>
+        <li class="ice"><b>167</b><div><h3>The Aurelian Reach</h3><p>A golden causeway, a sunken observatory and Solarius, the Fallen Star King.</p></div></li>
+        <li class="fire"><b>172</b><div><h3>The Ashen Covenant</h3><p>A covenant of ash gathers the fallen star's embers in its foundry.</p></div></li>
+        <li class="ice"><b>176</b><div><h3>The Abyssal Kingdom</h3><p>Coral catacombs, a sunken citadel and the Leviathan Sovereign.</p></div></li>
+        <li class="fire"><b>181</b><div><h3>The Infernal Realm</h3><p>Obsidian tunnels and a magma sanctum, where the water boils.</p></div></li>
+        <li class="ice"><b>186</b><div><h3>The Frozen Dominion</h3><p>From the Frostgate Outpost to the Dragon Sanctuary - and Vaelthyr, the Frozen Dragon.</p></div></li>
+      </ol>
+      <blockquote class="big-quote reveal">"From a cracked bell under a little village to the frozen heart of the world, you walked every step. Myths will be told about you. The souls you saved will tell them."</blockquote>
+      <p class="center reveal"><a class="btn" href="features.html#lords">And beyond 190: the Lords &rarr;</a></p>
+    </div>
+  </section>
+
+  <!-- ================= NEW LANDS ================= -->
+  <section id="new-lands">
+    <div class="wrap">
+      <div class="part-head reveal"><span class="part-num ice">&#10052;</span><div><span class="eyebrow ice">New &middot; tales of the north</span><h2>Two kingdoms under a curse</h2>
+        <p class="lead">Side stories you can start early - from the Underworld Gate's realm list or Jason in Bichon. Each has its own story, gear, crafting and new skills, and both end with a choice.</p></div></div>
+
+      <div class="grid two">
+        <article class="tale ice reveal">
+          <span class="tag lvl">From level 20 &middot; 10 quests</span>
+          <h3>Frozen Souls - <em>Eternal Winter</em></h3>
+          <p>Winterhaven froze in a single night, and the wolves came with the snow. Its people froze where they stood - and their souls froze with them.
+            Elder Bryn needs someone to drive back the Frost Wolves, slay Grumak the Frostfang King, rescue the lost miners of the Abandoned Ice Mines and
+            stop the priests of the Frozen Soul Temple. Bargain with Lord Vaelthorn, read Queen Iskavara's journal - and decide how her winter ends.</p>
+          <blockquote>"I froze them so they could never leave me."<cite>- Iskavara's Journal</cite></blockquote>
+          <ul class="facts">
+            <li><b>Places:</b> Winterhaven Village, Frozen Woodland, Glacial Caverns, Abandoned Ice Mines, Frozen Soul Temple, Eternal Winter Palace, Throne of Eternal Ice</li>
+            <li><b>Bosses:</b> Grumak, Serynth the ice serpent, Lord Vaelthorn, Queen Iskavara - who chills the ground and calls Royal Frost Guardians</li>
+            <li><b>Rewards:</b> the Frozen Souls armour set (2, 4 and 6-piece bonuses), the Frost Resistance Elixir, the Winterhaven forge and the Eternal Heart</li>
+          </ul>
+        </article>
+        <article class="tale fire reveal">
+          <span class="tag lvl">From level 30 &middot; 8 quests</span>
+          <h3>The Forgotten Kingdom - <em>The Hollow Crown</em></h3>
+          <p>A whole kingdom lies under Mir, cursed along with its king. Its dead soldiers still march the Hollow Forest and its lost souls whisper one name: Malverin.
+            Answer the knight's shade, free the king's loyal men from the Royal Prison, hear out Queen Velmora's bargain - and survive what follows -
+            then climb to the Hollow Throne, where King Arvath waits. Fight him, break his curse, or take his bargain.</p>
+          <blockquote>"You came for us... after all these years. Take this ring. It was the king's."<cite>- Prisoner Aldric</cite></blockquote>
+          <ul class="facts">
+            <li><b>Places:</b> Hollow Forest, Abandoned Catacombs, Royal Prison, Cursed Royal Palace, Hollow Throne</li>
+            <li><b>Bosses:</b> Lord Malverin, Queen Velmora, King Arvath - who calls his Royal Executioners as he weakens</li>
+            <li><b>Rewards:</b> the king's ring, royal armour patterns, and the royal forge's weapons</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note" style="margin-top:18px"><b>Nine new skills</b> come with these lands, learned from books dropped by their bosses - including the Taoist's Spirit Guardian and Winter Blessing.</p>
+    </div>
+  </section>
+
+  <!-- ================= UNDERWORLD GUIDE ================= -->
+  <section id="underworld" class="reveal">
+    <div class="wrap">
+      <span class="eyebrow ice">Guide</span>
       <h2>The Underworld</h2>
-      <p class="lead">Below Mir lies a second world, reached from level 65 through the Myths Portal in Bichon. Eight towns give you shelter, and a chain of boss dungeons takes you from level 70 to 150.</p>
+      <p class="lead">Reached from level 65 through the Myths Portal in Bichon. Eight towns give you shelter, and a chain of 35 boss dungeons runs from level 70 to the Horned Throne at 150.</p>
       <h3>Towns</h3>
       <div class="table-scroll">
       <table>
         <thead><tr><th>Opens at</th><th>Town</th></tr></thead>
         <tbody>
           <tr><td>65</td><td>Briarhold, Mossgrave and Reedwater - three sister towns joined by roads. Reedwater has a harbour and a haunted ghost ship four decks deep.</td></tr>
-          <tr><td>72</td><td>Black Lake Haven</td></tr>
+          <tr><td>72</td><td>Black Lake Haven, on the only lake under the world</td></tr>
           <tr><td>77</td><td>Frostmourne Rest</td></tr>
           <tr><td>80</td><td>Iron Ward Fort</td></tr>
-          <tr><td>86</td><td>Last Light Isle</td></tr>
+          <tr><td>86</td><td>Last Light Isle, watching every boat on the dark water</td></tr>
           <tr><td>89</td><td>Sundered Keep - its wild roads open at 95</td></tr>
         </tbody>
       </table>
       </div>
       <h3>Boss dungeons</h3>
+      <input class="filter" type="search" placeholder="Search a dungeon, boss or level..." data-table="uw-bosses" aria-label="Search the boss dungeons">
       <div class="table-scroll">
-      <table>
+      <table id="uw-bosses">
         <thead><tr><th>Level</th><th>Dungeon</th><th>Boss</th></tr></thead>
         <tbody>
           <tr><td>70</td><td>Frozen Maw</td><td>Ymirak, Frost Tyrant</td></tr>
@@ -115,15 +265,14 @@
         </tbody>
       </table>
       </div>
-      <p class="note">Chapters 12 to 17 of the story take you through the Underworld, to the fall of Varg at the Horned Throne (level 150).</p>
     </div>
   </section>
 
-  <section>
+  <section class="reveal">
     <div class="wrap">
-      <h2>The realms beyond</h2>
-      <p class="lead">Past the Horned Throne, eight realms continue the journey from level 151 to 190. Each opens from the Underworld Gate when you reach its level,
-        and each realm boss fights with its own scripted moves - marking the ground before it strikes, raising shields and calling guards.</p>
+      <span class="eyebrow">Guide</span>
+      <h2>The realms at a glance</h2>
+      <p class="lead">Each realm opens from the Underworld Gate when you reach its level. Realm bosses fight with their own scripted moves - marking the ground before they strike, raising shields and calling guards.</p>
       <div class="grid">
         <div class="card fire"><span class="tag">Level 151-153</span><h3>Forgotten Dragon</h3><p>Ashen Vale, Forgotten Citadel, Dragon Throne. Bosses: Ashen Matriarch, Forgotten Emperor, Ancient Dragon King.</p></div>
         <div class="card ice"><span class="tag">Level 156-159</span><h3>Shadow Emperor</h3><p>Ashen Gate, Obsidian Crypt, Shadow Citadel, Throne of Eclipse. Bosses: Crypt Sovereign, Obsidian Matriarch, Shadow Emperor, Eclipse Avatar.</p></div>
@@ -140,8 +289,9 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>Myths-V-Souls &middot; a Legend of Mir 2 server built on Crystal 2.3 Evolution.</p>
-    <p>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p>
+    <div><h4>Myths-V-Souls</h4><p>A Legend of Mir 2 server built on Crystal 2.3 Evolution.<br>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="classes.html">Classes</a></li><li><a href="world.html">World &amp; Story</a></li><li><a href="places.html">Caves &amp; Towns</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="features.html">Features</a></li><li><a href="news.html">News</a></li><li><a href="play.html">How to Play</a></li></ul></div>
   </div>
 </footer>
 </body>
