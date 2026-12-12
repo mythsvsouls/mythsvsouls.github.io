@@ -31,6 +31,31 @@ document.addEventListener("DOMContentLoaded", function () {
     nums.forEach(function (el) { no.observe(el); });
   }
 
+  // Boss voices: big play buttons instead of the small built-in players
+  var playing = null;
+  document.querySelectorAll(".voice audio").forEach(function (au) {
+    au.removeAttribute("controls"); au.preload = "auto"; au.load();
+    var row = document.createElement("div"); row.className = "vplay";
+    row.innerHTML = '<button type="button" aria-label="Play this voice">&#9654;</button><div class="vbar"><span></span></div><em>0:00</em>';
+    au.parentNode.insertBefore(row, au.nextSibling);
+    var btn = row.querySelector("button"), fill = row.querySelector(".vbar span"), time = row.querySelector("em");
+    function fmt(t) { t = Math.max(0, Math.round(t || 0)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
+    au.addEventListener("loadedmetadata", function () { time.textContent = fmt(au.duration); });
+    au.addEventListener("timeupdate", function () { fill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; });
+    au.addEventListener("play", function () { row.classList.add("on"); btn.innerHTML = "&#10074;&#10074;"; });
+    function stop() { row.classList.remove("on"); btn.innerHTML = "&#9654;"; }
+    au.addEventListener("pause", stop);
+    au.addEventListener("ended", function () { stop(); fill.style.width = "0%"; au.currentTime = 0; });
+    au.addEventListener("error", function () { time.innerHTML = '<a href="' + au.getAttribute("src") + '" target="_blank" rel="noopener">open sound</a>'; });
+    btn.addEventListener("click", function () {
+      if (!au.paused) { au.pause(); return; }
+      if (playing && playing !== au) playing.pause();
+      playing = au; au.volume = 1;
+      var p = au.play();
+      if (p && p.catch) p.catch(function () { au.load(); au.play().catch(function () { time.innerHTML = '<a href="' + au.getAttribute("src") + '" target="_blank" rel="noopener">open sound</a>'; }); });
+    });
+  });
+
   // Back to top button
   var top = document.createElement("button");
   top.className = "to-top"; top.type = "button"; top.setAttribute("aria-label", "Back to top"); top.innerHTML = "&#8593;";

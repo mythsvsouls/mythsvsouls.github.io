@@ -317,3 +317,15 @@ section[id], article[id] { scroll-margin-top: 74px; }
 .feature .clip-inline { grid-template-columns: repeat(3, 1fr); }
 .feature .clip-inline .clip img { height: 230px; }
 @media (max-width: 520px) { .feature .clip-inline .clip img { height: 150px; } }
+
+/* boss voice play buttons */
+.vplay { display: flex; align-items: center; gap: 12px; }
+.vplay button { flex: none; width: 46px; height: 46px; border-radius: 50%; border: none; cursor: pointer; color: #fff; font-size: 1rem;
+  background: linear-gradient(135deg, var(--fire), var(--gold) 55%, var(--ice)); box-shadow: 0 0 16px rgba(216, 169, 78, 0.35); transition: transform .15s; }
+.vplay button:hover { transform: scale(1.08); }
+.vplay .vbar { flex: 1; height: 6px; border-radius: 6px; background: var(--line-2); overflow: hidden; }
+.vplay .vbar span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--fire-soft), var(--gold-soft)); transition: width .15s linear; }
+.vplay em { font-style: normal; color: var(--muted); font-size: 0.85rem; min-width: 34px; text-align: right; }
+.vplay.on button { animation: vglow 1s ease-in-out infinite; }
+@keyframes vglow { 50% { box-shadow: 0 0 30px rgba(255, 147, 106, 0.9); transform: scale(1.06); } }
+.voice:has(.vplay.on) { border-color: var(--gold); }
