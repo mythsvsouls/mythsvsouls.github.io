@@ -329,3 +329,20 @@ section[id], article[id] { scroll-margin-top: 74px; }
 .vplay.on button { animation: vglow 1s ease-in-out infinite; }
 @keyframes vglow { 50% { box-shadow: 0 0 30px rgba(255, 147, 106, 0.9); transform: scale(1.06); } }
 .voice:has(.vplay.on) { border-color: var(--gold); }
+
+/* faint game-world backdrop behind every page */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background: url("bg-world.jpg") center / cover no-repeat;
+  opacity: 0.22; filter: saturate(0.95);
+  animation: bgdrift 60s ease-in-out infinite alternate;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 600px at 8% 30%, rgba(224, 80, 47, 0.10), transparent 70%),
+    radial-gradient(900px 600px at 92% 70%, rgba(63, 138, 224, 0.10), transparent 70%),
+    radial-gradient(ellipse at center, transparent 45%, rgba(8, 8, 13, 0.7) 100%);
+}
+@keyframes bgdrift { from { transform: scale(1.04) translate(-1%, 0); } to { transform: scale(1.1) translate(1%, -1%); } }
+@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
