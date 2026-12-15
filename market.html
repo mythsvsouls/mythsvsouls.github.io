@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Player Market | Myths-V-Souls - Legend of Mir 2</title>
+<meta name="description" content="The live player market of Myths-V-Souls: every item on the Trust Merchant auction right now, straight from the server.">
+<meta property="og:title" content="Player Market - Myths-V-Souls">
+<meta property="og:image" content="https://mythsvsouls.com/assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<style>
+  .market-table { width:100%; border-collapse:collapse; margin-top:1rem; }
+  .market-table th, .market-table td { text-align:left; padding:.5rem .75rem; border-bottom:1px solid rgba(255,255,255,.08); }
+  .market-table th { font-family:Cinzel,serif; color:var(--gold,#d4a24a); }
+  .market-table td.price { text-align:right; white-space:nowrap; color:#8fd08f; }
+  .market-table th.price { text-align:right; }
+  .market-updated { color:#9a9a9a; font-size:.9rem; margin-top:1rem; }
+  .empty { margin:2rem 0; color:#9a9a9a; }
+  .search { margin-top:1.25rem; padding:.6rem .9rem; width:min(360px,100%); background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15); border-radius:8px; color:inherit; font:inherit; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>Myths-V-Souls</span></a>
+    <input type="checkbox" id="nav" class="nav-toggle"><label for="nav" class="nav-button" aria-label="Menu">&#9776; Menu</label>
+    <nav><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="world.html">World &amp; Story</a></li>
+      <li><a href="places.html">Caves &amp; Towns</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="play.html">How to Play</a></li>
+      <li><a href="market.html" aria-current="page">Market</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" style="min-height:32vh">
+    <div class="wrap">
+      <h1>The Trust Merchant's Board</h1>
+      <p class="tagline">Every item on the player auction right now, listed straight from the game server.
+      In game, consign your goods at the Trust Merchant and they appear here for the whole world to see.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <input class="search" id="q" type="search" placeholder="Search items or sellers&hellip;" aria-label="Search the market">
+      <table class="market-table" id="table" hidden>
+        <thead><tr><th>Item</th><th>Seller</th><th class="price">Price (gold)</th><th>Listed</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="empty" id="empty">The board is empty right now. Be the first to consign something at the Trust Merchant in game!</p>
+      <p class="market-updated" id="updated"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><h4>Myths-V-Souls</h4><p>A Legend of Mir 2 server built on Crystal 2.3 Evolution.<br>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="classes.html">Classes</a></li><li><a href="world.html">World &amp; Story</a></li><li><a href="places.html">Caves &amp; Towns</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="features.html">Features</a></li><li><a href="news.html">News</a></li><li><a href="play.html">How to Play</a></li></ul></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var rows = [], shown = [];
+  var tbody = document.getElementById('rows'), table = document.getElementById('table'), empty = document.getElementById('empty');
+  function gold(n) { return n.toLocaleString('en-GB'); }
+  function render() {
+    tbody.innerHTML = '';
+    shown.forEach(function (it) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + it.item + (it.count > 1 ? ' &times;' + it.count : '') + '</td><td>' + it.seller + '</td><td class="price">' + gold(it.price) + '</td><td>' + it.since + '</td>';
+      tbody.appendChild(tr);
+    });
+    table.hidden = shown.length === 0;
+    empty.hidden = rows.length > 0 || shown.length > 0;
+  }
+  document.getElementById('q').addEventListener('input', function () {
+    var q = this.value.trim().toLowerCase();
+    shown = q ? rows.filter(function (it) { return (it.item + ' ' + it.seller).toLowerCase().indexOf(q) >= 0; }) : rows;
+    render();
+  });
+  fetch('data/market.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (d) {
+    rows = (d.items || []).sort(function (a, b) { return b.price - a.price; });
+    shown = rows;
+    render();
+    if (d.updated) document.getElementById('updated').textContent = 'Board refreshed: ' + new Date(d.updated).toLocaleString('en-GB') + ' (server syncs every 30 minutes).';
+  }).catch(function () {
+    empty.textContent = 'The board could not be loaded just now - try again soon.';
+  });
+})();
+</script>
+</body>
+</html>
