@@ -343,3 +343,6 @@ body::after {
     radial-gradient(900px 600px at 92% 70%, rgba(63, 138, 224, 0.10), transparent 70%),
     radial-gradient(ellipse at center, transparent 45%, rgba(8, 8, 13, 0.7) 100%);
 }
+
+/* live server status pill (site.js, 2026-12-15) */
+.site-header .wrap { position: relative; }
