@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-16T10:26:01.4320754+00:00",
-  "online": 1,
-  "nextLordRoom": "The Lords\u0027 Room is open right now!",
-  "luckyHour": "The next Lucky Hour (double drops) begins at 18:30.",
+  "updated": "2026-12-16T20:54:09.2150407+00:00",
+  "online": 0,
+  "nextLordRoom": "Lords\u0027 Room opens Wed 22:00",
+  "luckyHour": "The next Lucky Hour (double drops) begins at 21:45.",
   "derby": "The next Fishing Derby is this weekend, Saturday at 20:00 - 500,000 gold to the top angler.",
   "hunt": "The next hunt: Saturday at 21:00 - somewhere in the open world.",
-  "wanted": "Today\u0027s wanted monster: Scorpion (level 38) - every kill pays DOUBLE EXP!",
-  "wantedName": "Scorpion",
+  "wanted": "Today\u0027s wanted monster: FrozenArcher (level 65) - every kill pays DOUBLE EXP!",
+  "wantedName": "FrozenArcher",
   "rift": "Sunday\u0027s Rift War awaits - 0 heroes sworn. Sign up at the Marshal, level 60\u002B. No guild needed - legions are picked for you.",
-  "trivia": "Trivia is live right now: How many classes call Myths-V-Souls home? First right answer in chat wins 100,000 gold!"
+  "trivia": "The next trivia question comes at the top of the hour - 100,000 gold to the first right answer in chat."
 }
