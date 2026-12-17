@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
     pill.style.cssText = "position:absolute;top:10px;right:15px;padding:.3rem .8rem;border-radius:99px;font-size:.8rem;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.35)";
     var dot = d.online > 0 ? "#6fe36f" : "#e36f6f";
     pill.innerHTML = '<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:' + dot + ';margin-right:6px"></span>' +
-      d.online + ' online &middot; ' + (d.nextLordRoom || '');
+      (d.online > 0 ? d.online + ' online' : 'Offline') + ' &middot; ' + (d.nextLordRoom || '');
     pill.title = 'Lucky hour: ' + (d.luckyHour || '') + ' | ' + (d.derby || '') + ' | ' + (d.hunt || '');
     header.appendChild(pill);
   }).catch(function () { });
