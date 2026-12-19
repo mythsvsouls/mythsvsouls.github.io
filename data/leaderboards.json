@@ -1,25 +1,8 @@
 {
-  "updated": "2026-12-19T16:25:41.3321114+00:00",
+  "updated": "2026-12-19T18:13:11.7486194+00:00",
   "lords": [],
   "killbook": [],
   "parley": [],
-  "champion": [
-    {
-      "Name": "Zerwen",
-      "Points": 10
-    },
-    {
-      "Name": "GMmighty",
-      "Points": 10
-    },
-    {
-      "Name": "Halion",
-      "Points": 0
-    },
-    {
-      "Name": "Champd5375c6",
-      "Points": 0
-    }
-  ],
+  "champion": [],
   "rush": "The gauntlet record is blank. Ask the Keeper to try the Boss Rush - three bosses, ten minutes, one hero."
 }
