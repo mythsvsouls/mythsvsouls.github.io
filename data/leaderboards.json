@@ -1,11 +1,15 @@
 {
-  "updated": "2026-12-19T11:55:41.1803859+00:00",
+  "updated": "2026-12-19T12:25:41.1970749+00:00",
   "lords": [],
   "killbook": [],
   "parley": [],
   "champion": [
     {
       "Name": "Zerwen",
+      "Points": 10
+    },
+    {
+      "Name": "GMmighty",
       "Points": 10
     },
     {
