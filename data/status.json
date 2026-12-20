@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20T22:51:07.4351251+00:00",
-  "online": 0,
-  "nextLordRoom": "The Lords\u0027 Rooms are open right now!",
+  "updated": "2026-12-20T23:06:35.2912295+00:00",
+  "online": 1,
+  "nextLordRoom": "Lords\u0027 Room opens Mon 10:00",
   "luckyHour": "No Lucky Hour left today - come back tomorrow.",
   "derby": "The next Fishing Derby is today at 20:00 - 500,000 gold to the top angler.",
   "hunt": "The next hunt: Saturday at 21:00 - somewhere in the open world.",
-  "wanted": "Today\u0027s wanted monster: HydraBrute (level 121) - every kill pays DOUBLE EXP!",
-  "wantedName": "HydraBrute",
+  "wanted": "Today\u0027s wanted monster: IceCrystalSolider (level 80) - every kill pays DOUBLE EXP!",
+  "wantedName": "IceCrystalSolider",
   "rift": "Sunday\u0027s Rift War awaits - 0 heroes sworn. Sign up at the Marshal, level 60\u002B. No guild needed - legions are picked for you.",
-  "trivia": "Trivia is live right now: What do two duplicate passes trade up to at the Cartographer? First right answer in chat wins 100,000 gold!"
+  "trivia": "The next trivia question comes at the top of the hour - 100,000 gold to the first right answer in chat."
 }
