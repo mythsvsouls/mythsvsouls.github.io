@@ -1,12 +1,12 @@
 {
-  "updated": "2026-12-20T23:51:35.4015054+00:00",
+  "updated": "2026-12-21T00:06:35.4517456+00:00",
   "online": 1,
   "nextLordRoom": "Lords\u0027 Room opens Mon 10:00",
-  "luckyHour": "No Lucky Hour left today - come back tomorrow.",
-  "derby": "The next Fishing Derby is today at 20:00 - 500,000 gold to the top angler.",
+  "luckyHour": "The next Lucky Hour (double drops) begins at 11:00.",
+  "derby": "The next Fishing Derby is this weekend, Saturday at 20:00 - 500,000 gold to the top angler.",
   "hunt": "The next hunt: Saturday at 21:00 - somewhere in the open world.",
-  "wanted": "Today\u0027s wanted monster: IceCrystalSolider (level 80) - every kill pays DOUBLE EXP!",
-  "wantedName": "IceCrystalSolider",
+  "wanted": "Today\u0027s wanted monster: CrystalWeaver (level 50) - every kill pays DOUBLE EXP!",
+  "wantedName": "CrystalWeaver",
   "rift": "Sunday\u0027s Rift War awaits - 0 heroes sworn. Sign up at the Marshal, level 60\u002B. No guild needed - legions are picked for you.",
-  "trivia": "The next trivia question comes at the top of the hour - 100,000 gold to the first right answer in chat."
+  "trivia": "Trivia is live right now: Which daily shrine pays a Map-Part pass on day 7? First right answer in chat wins 100,000 gold!"
 }
