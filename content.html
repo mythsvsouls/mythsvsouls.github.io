@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game Content | Myths-V-Souls</title>
+<meta name="description" content="Everything in Myths-V-Souls in one place: what is new, and searchable lists of every map, monster, boss, item, quest and skill.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<style>
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.tabs button { font: inherit; cursor: pointer; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel-solid); color: var(--text); }
+.tabs button small { color: var(--muted); margin-left: 4px; }
+.tabs button[aria-selected="true"] { border-color: var(--gold); color: var(--gold-soft); background: rgba(216, 169, 78, 0.12); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 12px; }
+.tools .filter { margin: 0; flex: 1 1 260px; }
+.tools select { font: inherit; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--panel-solid); color: var(--text); max-width: 100%; }
+.tools label { color: var(--muted); }
+.newtag { display: inline-block; margin-left: 8px; padding: 0 8px; border-radius: 99px; border: 1px solid var(--gold); color: var(--gold-soft); font-size: .72rem; }
+#list td:first-child { white-space: nowrap; }
+#list details summary { cursor: pointer; color: var(--gold-soft); }
+#more { margin-top: 14px; font: inherit; cursor: pointer; }
+@media (max-width: 640px) { #list th, #list td { padding: 8px 10px; font-size: .9rem; } #list td:first-child { white-space: normal; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>Myths-V-Souls</span></a>
+    <input type="checkbox" id="nav" class="nav-toggle"><label for="nav" class="nav-button" aria-label="Menu">&#9776; Menu</label>
+    <nav><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="content.html" aria-current="page">Game Content</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="world.html">World &amp; Story</a></li>
+      <li><a href="places.html">Caves &amp; Towns</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="play.html">How to Play</a></li>
+    <li><a href="market.html">Market</a></li><li><a href="guide.html">Guide</a></li><li><a href="hall.html">Hall of Fame</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="eyebrow">Everything in one place</span>
+      <h1><span class="split-title">Game Content</span></h1>
+      <p class="tagline">What is new in the game, and lists you can search of every map, monster, boss, item, quest and skill.</p>
+      <p><a class="btn primary" href="#all">Search everything</a> <a class="btn" href="#new">What is new</a></p>
+    </div>
+  </section>
+
+  <section id="new" class="reveal">
+    <div class="wrap">
+      <span class="eyebrow">New &middot; December 2026</span>
+      <h2>What is new</h2>
+      <div class="grid">
+        <div class="card ice"><span class="tag new">32 maps</span><h3>New lands</h3><p>Empire of the Deep, Rise of the Ancient Gods, the Frozen Kingdom, the Sky Islands, Kingdom of Demons and four lands on their own, from level 25 to 150.</p><p><a href="world.html#more-lands">See every new land</a></p></div>
+        <div class="card fire"><span class="tag new">40 monsters &middot; 18 bosses</span><h3>New monsters and bosses</h3><p>They come with the new lands, with their own looks, skills and drops. The biggest bosses tower over you.</p><p><a href="places.html#new-monsters">See them move</a></p></div>
+        <div class="card ice"><span class="tag new">15 skills</span><h3>A new Necromancer</h3><p>Every Necromancer skill has been replaced, from Whisper of the Dead at level 1 to the Gates of the Underworld at 80.</p><p><a href="classes.html">See the classes</a></p></div>
+        <div class="card fire"><span class="tag new">7 rooms</span><h3>Lords' Rooms from level 50</h3><p>Seven rooms, each with a Lord to match your level. Soul Shards drop in every one.</p><p><a href="features.html">See the features</a></p></div>
+        <div class="card ice"><span class="tag new">New book</span><h3>The Journal</h3><p>Hero, bag, skills, quests, guild, crafting and pets in one hand-made book, with a Passport for the 15 towns.</p><p><a href="features.html#journal">Look inside</a></p></div>
+        <div class="card fire"><span class="tag new">38 bosses</span><h3>More boss voices</h3><p>38 more bosses have their own greetings, taunts and last words, each with its own voice.</p><p><a href="index.html#voices">Hear some of them</a></p></div>
+      </div>
+      <div class="clips monsters">
+        <figure class="clip ice"><img src="assets/clips/azure-sky-dragon.webp" alt="Azure Sky Dragon" loading="lazy"><figcaption><b>Azure Sky Dragon</b><span>Sky Islands</span></figcaption></figure>
+        <figure class="clip ice"><img src="assets/clips/frostwyrm.webp" alt="Frostwyrm" loading="lazy"><figcaption><b>Frostwyrm</b><span>Frozen King's Castle</span></figcaption></figure>
+        <figure class="clip fire"><img src="assets/clips/azrath.webp" alt="Azrath" loading="lazy"><figcaption><b>Azrath</b><span>Emperor's Throne</span></figcaption></figure>
+        <figure class="clip fire"><img src="assets/clips/cinder-warlord.webp" alt="Cinder Warlord" loading="lazy"><figcaption><b>Cinder Warlord</b><span>Cinderhold</span></figcaption></figure>
+        <figure class="clip ice"><img src="assets/clips/nerithyss.webp" alt="Nerithyss" loading="lazy"><figcaption><b>Nerithyss</b><span>Coral Labyrinth</span></figcaption></figure>
+        <figure class="clip gold"><img src="assets/clips/lich-sovereign.webp" alt="Lich Sovereign" loading="lazy"><figcaption><b>Lich Sovereign</b><span>Lich's Crypt</span></figcaption></figure>
+        <figure class="clip gold"><img src="assets/clips/aureth.webp" alt="Aureth" loading="lazy"><figcaption><b>Aureth</b><span>Temple of the Crimson Sun</span></figcaption></figure>
+        <figure class="clip gold"><img src="assets/clips/tharom.webp" alt="Tharom" loading="lazy"><figcaption><b>Tharom</b><span>Forgotten Earth Sanctuary</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="all">
+    <div class="wrap">
+      <span class="eyebrow">Straight from the game</span>
+      <h2>Search everything</h2>
+      <p class="lead">Pick a list, then type a name, a level or a place. Tick <b>New only</b> to see just what December added.</p>
+      <div class="tabs" role="tablist" aria-label="Lists">
+        <button type="button" role="tab" data-k="maps" aria-selected="true">Maps <small>774</small></button><button type="button" role="tab" data-k="monsters" aria-selected="false">Monsters <small>677</small></button><button type="button" role="tab" data-k="bosses" aria-selected="false">Bosses <small>170</small></button><button type="button" role="tab" data-k="items" aria-selected="false">Items <small>3,302</small></button><button type="button" role="tab" data-k="quests" aria-selected="false">Quests <small>224</small></button><button type="button" role="tab" data-k="skills" aria-selected="false">Skills <small>222</small></button>
+      </div>
+      <div class="tools">
+        <input class="filter" id="q" type="search" placeholder="Search..." aria-label="Search this list">
+        <select id="kind" aria-label="Show only"></select>
+        <label id="newbox"><input type="checkbox" id="onlynew"> New only</label>
+      </div>
+      <p class="lead" style="margin:0 0 10px;font-size:.95rem" id="count" aria-live="polite">Loading the lists...</p>
+      <div class="table-scroll"><table id="list"><thead></thead><tbody></tbody></table></div>
+      <button type="button" class="btn" id="more" hidden>Show more</button>
+      <p class="note" style="margin-top:18px">Each name is listed once, so these counts are lower than the totals on the home page, which count every version. Some items are kept for events or later updates.</p>
+    </div>
+  </section>
+<script>
+(function () {
+  var $ = function (i) { return document.getElementById(i); }, data, key = "maps", shown = 60, hits = [];
+  var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var lv = function (a, b) { return !a ? "-" : a === b ? a : a + "-" + b; };
+  var tag = function (n) { return n ? '<span class="newtag">New</span>' : ""; };
+  var few = function (l) { return !l.length ? "-" : l.length < 6 ? esc(l.join(", ")) : "<details><summary>" + esc(l.slice(0, 3).join(", ")) + " and " + (l.length - 3) + " more</summary>" + esc(l.slice(3).join(", ")) + "</details>"; };
+  var where = function (r) { return !r[3].length ? "Not tied to one place" : esc(r[3].join(", ")) + (r[4] > r[3].length ? " and " + (r[4] - r[3].length) + " more" : ""); };
+  var mob = { head: ["Name", "Level", "Where"], row: function (r) { return [esc(r[0]) + tag(r[5]), lv(r[1], r[2]), where(r)]; }, isNew: 5 };
+  var L = {
+    maps: { head: ["Map", "Monster level", "Monsters", "Bosses"], row: function (r) { return [esc(r[0]) + tag(r[5]), lv(r[1], r[2]), few(r[3]), few(r[4])]; }, isNew: 5 },
+    monsters: mob, bosses: mob,
+    items: { head: ["Item", "Type", "Level", "Class"], row: function (r) { return [esc(r[0]) + tag(r[4]), esc(r[1]), r[3] || "-", esc(r[2])]; }, isNew: 4, kind: 1, all: "Every type" },
+    quests: { head: ["Quest", "Story", "From level"], row: function (r) { return [esc(r[0]), esc(r[1]), r[2] || "-"]; }, kind: 1, all: "Every story" },
+    skills: { head: ["Skill", "Class", "Level"], row: function (r) { return [esc(r[0]) + tag(r[3]), esc(r[1]), r[2] || "-"]; }, isNew: 3, kind: 1, all: "Every class" }
+  };
+  function draw() {
+    var t = L[key], q = $("q").value.trim().toLowerCase(), k = $("kind").value, n = t.isNew && $("onlynew").checked;
+    hits = data[key].filter(function (r) {
+      if (n && !r[t.isNew]) return false;
+      if (t.kind && k && r[t.kind] !== k) return false;
+      if (!q) return true;
+      if (/^[0-9]+$/.test(q)) { var v = +q; return key === "items" ? r[3] === v : key === "quests" || key === "skills" ? r[2] === v : r[1] <= v && r[2] >= v; }
+      return JSON.stringify(r).toLowerCase().indexOf(q) >= 0;
+    });
+    $("list").tHead.innerHTML = "<tr>" + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr>";
+    $("list").tBodies[0].innerHTML = hits.slice(0, shown).map(function (r) { return "<tr>" + t.row(r).map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") || '<tr><td colspan="4">Nothing found. Try a shorter word.</td></tr>';
+    $("count").textContent = hits.length ? "Showing " + Math.min(shown, hits.length).toLocaleString("en-GB") + " of " + hits.length.toLocaleString("en-GB") : "0 found";
+    $("more").hidden = hits.length <= shown;
+  }
+  function pick(k) {
+    key = k; shown = 60; var t = L[k]; $("q").value = "";
+    document.querySelectorAll(".tabs button").forEach(function (b) { b.setAttribute("aria-selected", b.dataset.k === k); });
+    $("kind").hidden = !t.kind; $("newbox").hidden = !t.isNew;
+    if (t.kind) { var s = []; data[k].forEach(function (r) { if (s.indexOf(r[t.kind]) < 0) s.push(r[t.kind]); }); $("kind").innerHTML = '<option value="">' + t.all + "</option>" + s.map(function (x) { return "<option>" + esc(x) + "</option>"; }).join(""); }
+    draw();
+  }
+  fetch("assets/content.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    data = d; pick("maps");
+    document.querySelectorAll(".tabs button").forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.k); }); });
+    ["q", "kind", "onlynew"].forEach(function (i) { $(i).addEventListener(i === "q" ? "input" : "change", function () { shown = 60; draw(); }); });
+    $("more").addEventListener("click", function () { shown += 100; draw(); });
+  }).catch(function () { $("count").textContent = "The lists could not be loaded. Please try again in a moment."; });
+})();
+</script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><h4>Myths-V-Souls</h4><p>A Legend of Mir 2 server built on Crystal 2.3 Evolution.<br>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="content.html">Game Content</a></li><li><a href="classes.html">Classes</a></li><li><a href="world.html">World &amp; Story</a></li><li><a href="places.html">Caves &amp; Towns</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="https://discord.gg/CqRkMssDv" target="_blank">Discord</a></li><li><a href="features.html">Features</a></li><li><a href="news.html">News</a></li><li><a href="play.html">How to Play</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
