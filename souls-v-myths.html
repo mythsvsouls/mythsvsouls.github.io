@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Souls-V-Myths 3D | The new 3D server</title>
+<meta name="description" content="Souls-V-Myths 3D: the new 3D server. 13 upgrade packs, 65 lands, 46 bosses and 670 new pieces of gear, levels 20 to 150.">
+<meta property="og:title" content="Souls-V-Myths 3D">
+<meta property="og:image" content="https://mythsvsouls.com/assets/logo.png">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Marcellus+SC&family=Exo+2:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<style>
+/* Souls-V-Myths 3D: its own look (night crystal), only on this page */
+body.svm { --c1:#7fe3ff; --c2:#b58cff; --ink3:#e9f3ff; --mut3:#9fb0c8; --glass:rgba(18,26,44,.66); --edge:rgba(127,227,255,.22);
+  background: radial-gradient(1200px 700px at 80% -10%, rgba(181,140,255,.22), transparent 60%),
+              radial-gradient(900px 600px at -10% 20%, rgba(127,227,255,.16), transparent 60%), #070b16; color:var(--ink3); }
+body.svm::before { background:none; opacity:1; }
+body.svm .site-header .wrap > a[href="hall.html"] { display:none; } /* the Mir server's status badge */
+body.svm::after { background: radial-gradient(1100px 700px at 85% 0%, rgba(181,140,255,.20), transparent 60%),
+  radial-gradient(900px 650px at 0% 35%, rgba(127,227,255,.14), transparent 60%), radial-gradient(ellipse at center, transparent 50%, rgba(3,5,12,.8) 100%); }
+.svm main { font-family:"Exo 2", system-ui, sans-serif; }
+.svm h1,.svm h2,.svm h3 { font-family:"Marcellus SC", "Cinzel", serif; letter-spacing:.02em; }
+.svm .hero3d { position:relative; padding:84px 0 64px; text-align:center; overflow:hidden; perspective:900px; }
+.svm .hero3d::before { content:""; position:absolute; left:-20%; right:-20%; bottom:-40%; height:80%;
+  background: linear-gradient(rgba(127,227,255,.35) 1px, transparent 1px) 0 0/60px 60px,
+              linear-gradient(90deg, rgba(127,227,255,.35) 1px, transparent 1px) 0 0/60px 60px;
+  transform: rotateX(68deg); transform-origin:top; mask-image: linear-gradient(transparent, #000 30%, transparent 95%); opacity:.45; }
+@media (prefers-reduced-motion: no-preference) { .svm .hero3d::before { animation: grid 14s linear infinite; } }
+@keyframes grid { to { background-position: 0 60px, 0 0; } }
+.svm .hero3d .wrap { position:relative; }
+.svm .badge3d { display:inline-block; padding:4px 14px; border:1px solid var(--edge); border-radius:999px; color:var(--c1); font-weight:600; letter-spacing:.16em; text-transform:uppercase; font-size:.78rem; background:rgba(127,227,255,.06); }
+.svm .hero3d h1 { font-size:clamp(2.4rem, 7vw, 4.6rem); margin:.35em 0 .2em; line-height:1.05;
+  background:linear-gradient(100deg, #fff 10%, var(--c1) 45%, var(--c2) 80%); -webkit-background-clip:text; background-clip:text; color:transparent;
+  text-shadow: 0 0 40px rgba(127,227,255,.25); }
+.svm .hero3d h1 em { font-style:normal; display:inline-block; padding:0 .2em; border:2px solid var(--c1); border-radius:10px; color:var(--c1); -webkit-text-fill-color:var(--c1); transform:rotateY(-18deg); }
+.svm .hero3d p { color:var(--mut3); max-width:760px; margin:0 auto 28px; font-size:clamp(1.02rem,2.2vw,1.22rem); }
+.svm .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:12px; max-width:860px; margin:0 auto; }
+.svm .stat { background:var(--glass); border:1px solid var(--edge); border-radius:14px; padding:14px 10px; backdrop-filter:blur(6px); }
+.svm .stat b { display:block; font-size:clamp(1.4rem,4vw,1.9rem); white-space:nowrap; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; }
+.svm .stat span { color:var(--mut3); font-size:.85rem; }
+.svm section.s3 { padding:46px 0; }
+.svm .eyebrow3 { color:var(--c1); letter-spacing:.2em; text-transform:uppercase; font-weight:600; font-size:.78rem; }
+.svm h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin:.2em 0 .3em; color:#fff; }
+body.svm main h2, body.svm main h3 { color:#fff; }
+body.svm main .nw h3 { color:var(--c1); }
+.svm .lead3 { color:var(--mut3); max-width:820px; }
+.svm .newmons { margin:16px 0 4px; padding:14px 18px; border-radius:14px; border:1px solid rgba(181,140,255,.45); background:linear-gradient(90deg, rgba(181,140,255,.16), rgba(127,227,255,.06)); color:var(--ink3); }
+.svm .newmons b { color:#fff; }
+.svm .allnew { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; margin-top:16px; }
+.svm .nw { position:relative; padding:22px 20px; border-radius:18px; border:1px solid rgba(181,140,255,.40); overflow:hidden;
+  background:linear-gradient(150deg, rgba(181,140,255,.18), rgba(127,227,255,.06) 60%, rgba(18,26,44,.6)); }
+.svm .nw b { display:block; font-size:2.6rem; font-weight:800; line-height:1; color:#fff; text-shadow:0 0 24px rgba(127,227,255,.45); }
+.svm .nw h3 { margin:.35em 0 .3em; color:var(--c1); font-size:1.25rem; }
+.svm .nw p { margin:0; color:var(--mut3); }
+.svm .parade { margin:34px -16px 0; overflow:hidden; perspective:800px; mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.svm .parade .track { display:flex; gap:18px; width:max-content; padding:10px 0 4px; }
+.svm .parade figure { margin:0; width:132px; flex:0 0 auto; text-align:center; transform:rotateY(-14deg); }
+.svm .parade img { width:132px; height:132px; object-fit:cover; border-radius:16px; border:1px solid var(--edge); background:#262a33; box-shadow:0 14px 30px -14px rgba(127,227,255,.6); }
+.svm .parade figcaption { font-size:.78rem; color:var(--mut3); margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.svm .pack-pic { flex:0 0 auto; margin-left:auto; width:112px; height:112px; border-radius:18px; overflow:hidden; border:1px solid color-mix(in srgb, var(--acc) 50%, transparent); background:#262a33; }
+.svm .pack-pic img { width:100%; height:100%; object-fit:cover; display:block; }
+.svm .bpic { margin:-16px -16px 12px; height:190px; overflow:hidden; background:#262a33; border-bottom:1px solid rgba(255,255,255,.08); perspective:600px; }
+.svm .bpic img { width:100%; height:100%; object-fit:contain; display:block; transition:transform .5s; }
+.svm .bcard:hover .bpic img { transform:rotateY(18deg) scale(1.08); }
+@media (max-width:560px) { .svm .pack-pic { display:none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .svm .parade .track { animation:parade 70s linear infinite; }
+  .svm .parade:hover .track { animation-play-state:paused; }
+  .svm .parade figure:nth-child(odd) img { animation:bob 4.5s ease-in-out infinite; }
+  .svm .parade figure:nth-child(even) img { animation:bob 5.5s ease-in-out -2s infinite; }
+  .svm .pack-pic img { animation:breathe 7s ease-in-out infinite; }
+  .svm .bpic img { animation:breathe 8s ease-in-out infinite; }
+  .svm .bcard:hover .bpic img { animation:none; }
+}
+@keyframes parade { to { transform:translateX(-50%); } }
+@keyframes bob { 50% { transform:translateY(-8px); } }
+@keyframes breathe { 0%,100% { transform:scale(1) rotate(0deg); } 50% { transform:scale(1.07) rotate(-1.5deg); } }
+.svm .finder { display:flex; flex-wrap:wrap; align-items:center; gap:14px; margin:18px 0 6px; padding:16px 18px; background:var(--glass); border:1px solid var(--edge); border-radius:14px; }
+.svm .finder label { font-weight:600; }
+.svm .finder input[type=range] { flex:1 1 260px; accent-color:var(--c1); }
+.svm .finder output { font-size:1.6rem; font-weight:800; min-width:3ch; color:var(--c1); font-variant-numeric:tabular-nums; }
+.svm .finder input[type=search] { flex:1 1 220px; padding:.55rem .8rem; border-radius:10px; border:1px solid var(--edge); background:rgba(255,255,255,.04); color:inherit; font:inherit; }
+.svm .finder button { font:inherit; color:var(--ink3); background:none; border:1px solid var(--edge); border-radius:10px; padding:.5rem .9rem; cursor:pointer; }
+.svm .hint { color:var(--mut3); font-size:.9rem; min-height:1.4em; }
+.svm .packs { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; margin-top:14px; }
+.svm .pack-head { min-width:0; }
+.svm .pack { --acc:var(--c1); position:relative; background:linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.01)) , var(--glass);
+  border:1px solid rgba(255,255,255,.08); border-left:3px solid var(--acc); border-radius:16px; padding:18px 20px; transition:transform .25s, box-shadow .25s, opacity .25s; }
+.svm .pack:hover { transform:translateY(-2px); box-shadow:0 14px 40px -18px var(--acc); }
+.svm .pack.dim { opacity:.28; }
+.svm .pack.hit { box-shadow:0 0 0 1px var(--acc), 0 16px 44px -16px var(--acc); }
+.svm .pack-top { display:flex; gap:18px; align-items:center; }
+.svm .pack-lv { flex:0 0 84px; height:84px; border-radius:18px; display:grid; place-content:center; text-align:center; line-height:1;
+  background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.22), transparent 55%), color-mix(in srgb, var(--acc) 22%, #0b1222);
+  border:1px solid color-mix(in srgb, var(--acc) 55%, transparent); transform:rotate(-4deg); box-shadow:inset 0 -6px 14px rgba(0,0,0,.35); }
+.svm .pack-lv span { font-weight:800; font-size:1.35rem; color:#fff; }
+.svm .pack-lv i { font-style:normal; font-size:.7rem; color:var(--mut3); margin:3px 0; }
+.svm .kicker { color:var(--acc); font-weight:600; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+.svm .pack h3 { margin:.15em 0 .2em; font-size:1.5rem; color:#fff; }
+.svm .pack-head p { margin:0; color:var(--mut3); }
+.svm details { margin-top:14px; }
+.svm summary { cursor:pointer; color:var(--acc); font-weight:600; list-style:none; }
+.svm summary::-webkit-details-marker { display:none; }
+.svm summary::before { content:"\25B8"; display:inline-block; margin-right:8px; transition:transform .2s; }
+.svm details[open] summary::before { transform:rotate(90deg); }
+.svm .table-wrap { overflow-x:auto; margin-top:12px; border-radius:12px; border:1px solid rgba(255,255,255,.08); }
+.svm table { width:100%; border-collapse:collapse; min-width:640px; font-size:.95rem; }
+.svm th,.svm td { text-align:left; padding:9px 12px; border-bottom:1px solid rgba(255,255,255,.07); vertical-align:top; }
+.svm th { color:var(--mut3); font-weight:600; font-size:.78rem; letter-spacing:.1em; text-transform:uppercase; background:rgba(255,255,255,.03); }
+.svm td.lv { font-weight:800; color:var(--acc); font-variant-numeric:tabular-nums; }
+.svm td small { display:block; color:var(--mut3); font-size:.82rem; }
+.svm td.boss { color:#ffd6a0; font-weight:600; }
+.svm tr.hit td { background:color-mix(in srgb, var(--acc) 12%, transparent); }
+.svm h4 { margin:16px 0 6px; color:#fff; }
+.svm .loot { margin:0; padding-left:1.1em; color:var(--ink3); }
+.svm .loot li { margin-bottom:6px; }
+.svm .loot li.rare b { color:#ffd27a; }
+.svm .bosses { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr)); gap:14px; margin-top:16px; }
+.svm .bcard { --acc:var(--c1); position:relative; padding:16px; border-radius:14px; background:var(--glass); border:1px solid rgba(255,255,255,.08); overflow:hidden; }
+.svm .bcard::after { content:""; position:absolute; inset:auto -30% -60% auto; width:160px; height:160px; border-radius:50%; background:var(--acc); opacity:.13; filter:blur(10px); }
+.svm .bcard.dim { opacity:.28; }
+.svm .blv { display:inline-block; font-size:.75rem; font-weight:800; color:#0b1222; background:var(--acc); padding:2px 9px; border-radius:999px; }
+.svm .bcard h4 { margin:8px 0 2px; font-family:"Marcellus SC", serif; font-size:1.15rem; }
+.svm .bcard .where { margin:0 0 8px; color:var(--acc); font-size:.88rem; }
+.svm .bcard .drops { margin:0; color:var(--mut3); font-size:.86rem; }
+.svm .soon { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); gap:16px; margin-top:14px; }
+.svm .soon div { padding:20px; border-radius:16px; border:1px dashed var(--edge); background:rgba(127,227,255,.04); }
+.svm .soon b { font-family:"Marcellus SC", serif; font-size:1.3rem; color:#fff; }
+.svm .soon span { display:block; color:var(--c1); font-weight:600; margin:4px 0 8px; }
+.svm .soon p { margin:0; color:var(--mut3); }
+.svm .chips3 { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-top:22px; padding:0; list-style:none; }
+.svm .chips3 a { display:inline-block; padding:6px 14px; border-radius:999px; border:1px solid var(--edge); color:var(--ink3); text-decoration:none; background:rgba(255,255,255,.03); }
+.svm .chips3 a:hover,.svm .chips3 a:focus-visible { border-color:var(--c1); color:var(--c1); }
+@media (max-width:560px) { .svm .pack-top { align-items:flex-start; } .svm .pack-lv { flex-basis:66px; height:66px; } }
+</style>
+<style>
+    .svm3d { padding-top: 34px; background: radial-gradient(ellipse at 50% 0%, rgba(63,138,224,.16), transparent 70%); border-bottom: 1px solid var(--line-2); }
+    .svm3d h2 { margin-top: 4px; }
+    .svm3d .status-pill { margin: 6px 0 12px; }
+    .svm3d .stats { margin: 18px 0 26px; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+    .svm3d .cols { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); margin-bottom: 26px; }
+    .svm3d .packs { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 6px 14px; }
+    .svm3d .packs li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line-2); padding: 4px 0; font-size: .94rem; }
+    .svm3d .packs span { color: var(--muted); white-space: nowrap; }
+    .svm3d .classes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .svm3d .classes span { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold-soft); font-size: .9rem; }
+    .svm3d .classes span.soon { border-color: var(--ice); color: var(--ice-soft); }
+    .svm3d h3.strip-title { margin: 26px 0 8px; color: var(--gold-soft); }
+    .svm3d .strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x proximity; }
+    .svm3d .strip figure { margin: 0; flex: 0 0 auto; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; }
+    .svm3d .strip img { display: block; height: 300px; width: auto; }
+    .svm3d .strip.short img { height: 200px; }
+    .svm3d .strip figcaption { padding: 6px 12px; font-size: .88rem; color: var(--muted); }
+    .svm3d .strip figcaption b { color: var(--text); }
+    .svm3d .hint { color: var(--muted); font-size: .85rem; margin: 0; }
+    .svm3d .strip { scrollbar-color: var(--gold) var(--bg-2); scrollbar-width: thin; }
+    @media (max-width: 600px) { .svm3d .strip img { height: 220px; } .svm3d .strip.short img { height: 150px; } }
+  </style>
+</head>
+<body class="svm">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>Myths-V-Souls</span></a>
+    <input type="checkbox" id="nav" class="nav-toggle"><label for="nav" class="nav-button" aria-label="Menu">&#9776; Menu</label>
+    <nav><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="content.html">New Content</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="world.html">World &amp; Story</a></li>
+      <li><a href="places.html">Caves &amp; Towns</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="play.html">How to Play</a></li>
+    <li><a href="market.html">Market</a></li><li><a href="guide.html">Guide</a></li><li><a href="hall.html">Hall of Fame</a></li><li><a href="souls-v-myths.html" aria-current="page">Souls-V-Myths 3D</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero3d">
+    <div class="wrap">
+      <span class="badge3d">The new 3D server</span>
+      <h1>Souls-V-Myths <em>3D</em></h1>
+      <p>The same war of myth and soul, now in a full 3D world. 13 upgrade packs add 65 new lands,
+        46 bosses and 670 pieces of new gear, from level 20 all the way to 150.
+        Every land, monster, boss and item in the packs is brand new: made for this server, never seen in Mir before.</p>
+      <div class="stats">
+        <div class="stat"><b>13</b><span>upgrade packs</span></div>
+        <div class="stat"><b>65</b><span>new lands</span></div>
+        <div class="stat"><b>179</b><span>brand-new monsters</span></div>
+        <div class="stat"><b>46</b><span>bosses</span></div>
+        <div class="stat"><b>670</b><span>new gear pieces</span></div>
+        <div class="stat"><b>20&ndash;150</b><span>levels</span></div>
+      </div>
+      <div class="parade" aria-hidden="true"><div class="track"><figure><img class="" src="assets/svm/solar-justicar.webp" alt="Solar Justicar" loading="lazy" width="320" height="320"><figcaption>Solar Justicar</figcaption></figure><figure><img class="" src="assets/svm/abyssal-sovereign.webp" alt="Abyssal Sovereign" loading="lazy" width="320" height="320"><figcaption>Abyssal Sovereign</figcaption></figure><figure><img class="" src="assets/svm/astral-devourer.webp" alt="Astral Devourer" loading="lazy" width="320" height="320"><figcaption>Astral Devourer</figcaption></figure><figure><img class="" src="assets/svm/eclipse-archon.webp" alt="Eclipse Archon" loading="lazy" width="320" height="320"><figcaption>Eclipse Archon</figcaption></figure><figure><img class="" src="assets/svm/seraphic-warden.webp" alt="Seraphic Warden" loading="lazy" width="320" height="320"><figcaption>Seraphic Warden</figcaption></figure><figure><img class="" src="assets/svm/solarius.webp" alt="Solarius" loading="lazy" width="320" height="320"><figcaption>Solarius</figcaption></figure><figure><img class="" src="assets/svm/marshal-varruk.webp" alt="Marshal Varruk" loading="lazy" width="320" height="320"><figcaption>Marshal Varruk</figcaption></figure><figure><img class="" src="assets/svm/tidebreaker-general.webp" alt="Tidebreaker General" loading="lazy" width="320" height="320"><figcaption>Tidebreaker General</figcaption></figure><figure><img class="" src="assets/svm/sunken-regent.webp" alt="Sunken Regent" loading="lazy" width="320" height="320"><figcaption>Sunken Regent</figcaption></figure><figure><img class="" src="assets/svm/whispering-colossus.webp" alt="Whispering Colossus" loading="lazy" width="320" height="320"><figcaption>Whispering Colossus</figcaption></figure><figure><img class="" src="assets/svm/leviathan-sovereign.webp" alt="Leviathan Sovereign" loading="lazy" width="320" height="320"><figcaption>Leviathan Sovereign</figcaption></figure><figure><img class="" src="assets/svm/forge-tyrant.webp" alt="Forge Tyrant" loading="lazy" width="320" height="320"><figcaption>Forge Tyrant</figcaption></figure><figure><img class="" src="assets/svm/molten-behemoth.webp" alt="Molten Behemoth" loading="lazy" width="320" height="320"><figcaption>Molten Behemoth</figcaption></figure><figure><img class="" src="assets/svm/ashen-archon.webp" alt="Ashen Archon" loading="lazy" width="320" height="320"><figcaption>Ashen Archon</figcaption></figure><figure><img class="" src="assets/svm/infernal-sovereign.webp" alt="Infernal Sovereign" loading="lazy" width="320" height="320"><figcaption>Infernal Sovereign</figcaption></figure><figure><img class="" src="assets/svm/pale-huntsman.webp" alt="Pale Huntsman" loading="lazy" width="320" height="320"><figcaption>Pale Huntsman</figcaption></figure><figure><img class="" src="assets/svm/crypt-queen-ysra.webp" alt="Crypt Queen Ysra" loading="lazy" width="320" height="320"><figcaption>Crypt Queen Ysra</figcaption></figure><figure><img class="" src="assets/svm/frost-titan-korr.webp" alt="Frost Titan Korr" loading="lazy" width="320" height="320"><figcaption>Frost Titan Korr</figcaption></figure><figure><img class="" src="assets/svm/winter-regent.webp" alt="Winter Regent" loading="lazy" width="320" height="320"><figcaption>Winter Regent</figcaption></figure><figure><img class="" src="assets/svm/vaelthyr.webp" alt="Vaelthyr" loading="lazy" width="320" height="320"><figcaption>Vaelthyr</figcaption></figure><figure><img class="" src="assets/svm/lord-malverin.webp" alt="Lord Malverin" loading="lazy" width="320" height="320"><figcaption>Lord Malverin</figcaption></figure><figure><img class="" src="assets/svm/gaoler.webp" alt="Gaoler" loading="lazy" width="320" height="320"><figcaption>Gaoler</figcaption></figure><figure><img class="" src="assets/svm/queen-velmora.webp" alt="Queen Velmora" loading="lazy" width="320" height="320"><figcaption>Queen Velmora</figcaption></figure><figure><img class="" src="assets/svm/king-arvath.webp" alt="King Arvath" loading="lazy" width="320" height="320"><figcaption>King Arvath</figcaption></figure><figure><img class="" src="assets/svm/solar-justicar.webp" alt="Solar Justicar" loading="lazy" width="320" height="320"><figcaption>Solar Justicar</figcaption></figure><figure><img class="" src="assets/svm/abyssal-sovereign.webp" alt="Abyssal Sovereign" loading="lazy" width="320" height="320"><figcaption>Abyssal Sovereign</figcaption></figure><figure><img class="" src="assets/svm/astral-devourer.webp" alt="Astral Devourer" loading="lazy" width="320" height="320"><figcaption>Astral Devourer</figcaption></figure><figure><img class="" src="assets/svm/eclipse-archon.webp" alt="Eclipse Archon" loading="lazy" width="320" height="320"><figcaption>Eclipse Archon</figcaption></figure><figure><img class="" src="assets/svm/seraphic-warden.webp" alt="Seraphic Warden" loading="lazy" width="320" height="320"><figcaption>Seraphic Warden</figcaption></figure><figure><img class="" src="assets/svm/solarius.webp" alt="Solarius" loading="lazy" width="320" height="320"><figcaption>Solarius</figcaption></figure><figure><img class="" src="assets/svm/marshal-varruk.webp" alt="Marshal Varruk" loading="lazy" width="320" height="320"><figcaption>Marshal Varruk</figcaption></figure><figure><img class="" src="assets/svm/tidebreaker-general.webp" alt="Tidebreaker General" loading="lazy" width="320" height="320"><figcaption>Tidebreaker General</figcaption></figure><figure><img class="" src="assets/svm/sunken-regent.webp" alt="Sunken Regent" loading="lazy" width="320" height="320"><figcaption>Sunken Regent</figcaption></figure><figure><img class="" src="assets/svm/whispering-colossus.webp" alt="Whispering Colossus" loading="lazy" width="320" height="320"><figcaption>Whispering Colossus</figcaption></figure><figure><img class="" src="assets/svm/leviathan-sovereign.webp" alt="Leviathan Sovereign" loading="lazy" width="320" height="320"><figcaption>Leviathan Sovereign</figcaption></figure><figure><img class="" src="assets/svm/forge-tyrant.webp" alt="Forge Tyrant" loading="lazy" width="320" height="320"><figcaption>Forge Tyrant</figcaption></figure><figure><img class="" src="assets/svm/molten-behemoth.webp" alt="Molten Behemoth" loading="lazy" width="320" height="320"><figcaption>Molten Behemoth</figcaption></figure><figure><img class="" src="assets/svm/ashen-archon.webp" alt="Ashen Archon" loading="lazy" width="320" height="320"><figcaption>Ashen Archon</figcaption></figure><figure><img class="" src="assets/svm/infernal-sovereign.webp" alt="Infernal Sovereign" loading="lazy" width="320" height="320"><figcaption>Infernal Sovereign</figcaption></figure><figure><img class="" src="assets/svm/pale-huntsman.webp" alt="Pale Huntsman" loading="lazy" width="320" height="320"><figcaption>Pale Huntsman</figcaption></figure><figure><img class="" src="assets/svm/crypt-queen-ysra.webp" alt="Crypt Queen Ysra" loading="lazy" width="320" height="320"><figcaption>Crypt Queen Ysra</figcaption></figure><figure><img class="" src="assets/svm/frost-titan-korr.webp" alt="Frost Titan Korr" loading="lazy" width="320" height="320"><figcaption>Frost Titan Korr</figcaption></figure><figure><img class="" src="assets/svm/winter-regent.webp" alt="Winter Regent" loading="lazy" width="320" height="320"><figcaption>Winter Regent</figcaption></figure><figure><img class="" src="assets/svm/vaelthyr.webp" alt="Vaelthyr" loading="lazy" width="320" height="320"><figcaption>Vaelthyr</figcaption></figure><figure><img class="" src="assets/svm/lord-malverin.webp" alt="Lord Malverin" loading="lazy" width="320" height="320"><figcaption>Lord Malverin</figcaption></figure><figure><img class="" src="assets/svm/gaoler.webp" alt="Gaoler" loading="lazy" width="320" height="320"><figcaption>Gaoler</figcaption></figure><figure><img class="" src="assets/svm/queen-velmora.webp" alt="Queen Velmora" loading="lazy" width="320" height="320"><figcaption>Queen Velmora</figcaption></figure><figure><img class="" src="assets/svm/king-arvath.webp" alt="King Arvath" loading="lazy" width="320" height="320"><figcaption>King Arvath</figcaption></figure></div></div>
+      <ul class="chips3">
+        <li><a href="#allnew">All new</a></li><li><a href="#packs">The packs</a></li><li><a href="#bosses">Bosses</a></li><li><a href="#newlooks">New looks</a></li><li><a href="#gear">Gear &amp; sets</a></li><li><a href="#soon">Coming soon</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="s3" id="allnew">
+    <div class="wrap">
+      <span class="eyebrow3">Never in Mir before</span>
+      <h2>All new for 3D</h2>
+      <p class="lead3">Everything in the upgrade packs was made for Souls-V-Myths 3D. None of it was ever in Mir before.</p>
+      <div class="allnew">
+        <div class="nw"><b>179</b><h3>Brand-new monsters</h3><p>Every monster and boss in the packs is new, with its own name, its own strength and its own skills.
+          Bosses call in helpers, hit faster when hurt and fly into a rage near the end.</p></div>
+        <div class="nw"><b>65</b><h3>Brand-new lands</h3><p>Every land is new, from frozen villages and sunken palaces to demon cities and dragon thrones.
+          Each one has its own level and its own monsters, and its gates lead on to the next land.</p></div>
+        <div class="nw"><b>670</b><h3>Brand-new items</h3><p>New weapons, armour, helmets, jewellery, belts and boots for each class, plus 99 sets,
+          new materials, potions and treasures. Rare 5-piece sets drop only from bosses.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s3" id="packs">
+    <div class="wrap">
+      <span class="eyebrow3">Where to hunt</span>
+      <h2>The upgrade packs</h2>
+      <p class="lead3">Every pack is a chain of lands. Each land opens onto the next through a gate, and the last one ends at the pack's own throne.
+        Each pack has its own monsters, its own gear and its own boss set. Slide to your level and the packs that suit you light up.</p>
+      <div class="finder">
+        <label for="lvl">My level</label>
+        <input type="range" id="lvl" min="1" max="150" value="150">
+        <output id="lvlout" for="lvl">all</output>
+        <input type="search" id="q3" placeholder="Search a land, monster or boss..." aria-label="Search the packs">
+        <button type="button" id="clear3">Show all</button>
+      </div>
+      <p class="hint" id="hint3" aria-live="polite"></p>
+      <div class="packs">
+<article class="pack" id="frozen-souls" data-lo="20" data-hi="55" style="--acc:#7fe3ff">
+  <div class="pack-top">
+    <div class="pack-lv"><span>20</span><i>to</i><span>55</span></div>
+    <div class="pack-head">
+      <span class="kicker">Story Pack &middot; 8 lands</span>
+      <h3>Frozen Souls</h3>
+      <p>A village frozen in a single night, and the ice queen who never let winter end.</p>
+    </div>
+    
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="20"><td class="lv">20</td><td><b>Winterhaven Village</b><small>The Underworld Pathfinder (choice 10)</small></td><td><i>Safe town</i></td><td class="boss">&ndash;</td></tr><tr data-lv="20"><td class="lv">20</td><td><b>Frozen Woodland</b><small>A gate in Winterhaven Village</small></td><td>Woodland Wolf, Frozen Villager</td><td class="boss">&ndash;</td></tr><tr data-lv="25"><td class="lv">25</td><td><b>Frostfang Valley</b><small>A gate in Frozen Woodland</small></td><td>Ice Spider, Snow Guardian, Frostfang Yeti</td><td class="boss">Grumak</td></tr><tr data-lv="30"><td class="lv">30</td><td><b>Glacial Caverns</b><small>A gate in Frostfang Valley</small></td><td>Cavern Serpent, Ice Spider</td><td class="boss">Serynth</td></tr><tr data-lv="35"><td class="lv">35</td><td><b>Abandoned Ice Mines</b><small>A gate in Glacial Caverns</small></td><td>Frozen Miner, Cavern Serpent</td><td class="boss">&ndash;</td></tr><tr data-lv="40"><td class="lv">40</td><td><b>Frozen Soul Temple</b><small>A gate in Abandoned Ice Mines</small></td><td>Ice Temple Priest, Frozen Miner</td><td class="boss">Lord Vaelthorn</td></tr><tr data-lv="45"><td class="lv">45</td><td><b>Eternal Winter Palace</b><small>A gate in Frozen Soul Temple</small></td><td>Eternal Ice Knight, Ice Temple Priest</td><td class="boss">&ndash;</td></tr><tr data-lv="55"><td class="lv">55</td><td><b>Throne of Eternal Ice</b><small>A gate in Eternal Winter Palace</small></td><td>Royal Frost Guardian, Eternal Ice Knight</td><td class="boss">Queen Iskavara</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>27 pieces of Frozen Souls gear</b> (level 40) for every class.</li><li><b>Class sets:</b> Eternal Winter Set. 4 worn: HP +50, Max Attack +3, Max Magic +3, Max Taoism +3.</li><li class="rare"><b>Winter Court Set</b> (5 pieces, boss drops only): 2 worn: HP +108; 3 worn: Max Defense +5, Max Magic Defense +5; 4 worn: Max Attack +6; 5 worn: HP +203, Max Attack +6, Max Defense +5, Max Magic Defense +5.</li><li><b>Materials:</b> Winter Fur, Frozen Soul, Frost Venom, Glacial Ore, Soul Crystal, Eternal Ice, Royal Ice Seal, Eternal Heart.</li><li><b>Potions:</b> Winter Recovery Potion, Frost Resistance Elixir.</li><li><b>Treasures:</b> Vaelthorn&#x27;s Seal, Iskavara&#x27;s Journal, Iskavara&#x27;s Crown.</li><li><b>Every monster here can drop:</b> Gold 70 33%, Potions 20%, Frozen Souls materials 25%, Frozen Souls potions 1 in 20, Frozen Souls gear 1 in 300.</li></ul>
+  </details>
+</article>
+<article class="pack" id="empire-of-the-deep" data-lo="25" data-hi="55" style="--acc:#4fd6c4">
+  <div class="pack-top">
+    <div class="pack-lv"><span>25</span><i>to</i><span>55</span></div>
+    <div class="pack-head">
+      <span class="kicker">Story Pack &middot; 8 lands</span>
+      <h3>Empire of the Deep</h3>
+      <p>Smugglers, shipwrecks and a drowned empire ruled from the sea floor.</p>
+    </div>
+    
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="25"><td class="lv">25</td><td><b>Tidehaven Harbour</b><small>The Underworld Pathfinder (choice 11)</small></td><td><i>Safe town</i></td><td class="boss">&ndash;</td></tr><tr data-lv="25"><td class="lv">25</td><td><b>Forgotten Coast</b><small>A gate in Tidehaven Harbour</small></td><td>Tideshell Crusher, Shore Raider</td><td class="boss">&ndash;</td></tr><tr data-lv="30"><td class="lv">30</td><td><b>Smuggler&#x27;s Caverns</b><small>A gate in Forgotten Coast</small></td><td>Black Tide Smuggler, Cave Cutthroat</td><td class="boss">Captain Morvane</td></tr><tr data-lv="35"><td class="lv">35</td><td><b>Shipwreck Graveyard</b><small>A gate in Smuggler&#x27;s Caverns</small></td><td>Drowned Sailor, Barnacle Hulk</td><td class="boss">&ndash;</td></tr><tr data-lv="40"><td class="lv">40</td><td><b>Coral Labyrinth</b><small>A gate in Shipwreck Graveyard</small></td><td>Coral Weaver, Pearl Siren</td><td class="boss">Nerithyss</td></tr><tr data-lv="45"><td class="lv">45</td><td><b>Abyssal Temple</b><small>A gate in Coral Labyrinth</small></td><td>Abyssal Warden, Deep Temple Priest</td><td class="boss">&ndash;</td></tr><tr data-lv="50"><td class="lv">50</td><td><b>Sunken Imperial Palace</b><small>A gate in Abyssal Temple</small></td><td>Imperial Tideguard, Deep Temple Priest</td><td class="boss">&ndash;</td></tr><tr data-lv="55"><td class="lv">55</td><td><b>Throne of the Deep</b><small>A gate in Sunken Imperial Palace</small></td><td>Imperial Tideguard, Deep Temple Priest</td><td class="boss">Emperor Thalorr</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>42 pieces of Empire of the Deep gear</b> (level 45) for every class.</li><li><b>Class sets:</b> Drowned Empire Set (Warrior), Drowned Empire Set (Mage), Drowned Empire Set (Taoist), Drowned Empire Set (Assassin), Drowned Empire Set (Archer), Drowned Empire Set (Lancer), Drowned Empire Set (Sorcerer). 4 worn: HP +60, Max Attack +3.</li><li class="rare"><b>Tidecrown Set</b> (5 pieces, boss drops only): 2 worn: HP +108; 3 worn: Max Defense +5, Max Magic Defense +5; 4 worn: Max Attack +6; 5 worn: HP +203, Max Attack +6, Max Defense +5, Max Magic Defense +5.</li><li><b>Materials:</b> Black Pearl, Coral Shard, Tide Scale, Kraken Ink, Sunken Gold.</li><li><b>Treasures:</b> Morvane&#x27;s Compass, Nerithyss&#x27;s Pearl, Thalorr&#x27;s Crown.</li><li><b>Every monster here can drop:</b> Gold 100 33%, Potions 20%, Empire of the Deep materials 25%, Empire of the Deep gear 1 in 300.</li></ul>
+  </details>
+</article>
+<article class="pack" id="the-forgotten-kingdom" data-lo="30" data-hi="55" style="--acc:#9fb4ff">
+  <div class="pack-top">
+    <div class="pack-lv"><span>30</span><i>to</i><span>55</span></div>
+    <div class="pack-head">
+      <span class="kicker">Story Pack &middot; 6 lands</span>
+      <h3>The Forgotten Kingdom</h3>
+      <p>A fallen royal line, a cursed palace and a hollow king on a broken throne.</p>
+    </div>
+    <div class="pack-pic"><img class="" src="assets/svm/king-arvath.webp" alt="King Arvath" loading="lazy" width="320" height="320"></div>
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="30"><td class="lv">30</td><td><b>Forgotten Outpost</b><small>The Underworld Pathfinder (choice 9)</small></td><td><i>Safe town</i></td><td class="boss">&ndash;</td></tr><tr data-lv="30"><td class="lv">30</td><td><b>Hollow Forest</b><small>A gate in Forgotten Outpost</small></td><td>Hollow Soldier, Cursed Archer, Forgotten Spirit</td><td class="boss">&ndash;</td></tr><tr data-lv="35"><td class="lv">35</td><td><b>Abandoned Catacombs</b><small>A gate in Hollow Forest</small></td><td>Bone Guardian, Forgotten Spirit</td><td class="boss">Lord Malverin</td></tr><tr data-lv="40"><td class="lv">40</td><td><b>Royal Prison</b><small>A gate in Abandoned Catacombs</small></td><td>Chained Prisoner, Bone Guardian</td><td class="boss">Gaoler</td></tr><tr data-lv="45"><td class="lv">45</td><td><b>Cursed Royal Palace</b><small>A gate in Royal Prison</small></td><td>Hollow Royal Knight, Royal Soulkeeper</td><td class="boss">Queen Velmora</td></tr><tr data-lv="55"><td class="lv">55</td><td><b>Hollow Throne</b><small>A gate in Cursed Royal Palace</small></td><td>Royal Soulkeeper, Hollow Royal Knight</td><td class="boss">King Arvath</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>20 pieces of The Forgotten Kingdom gear</b> (level 45) for every class.</li><li><b>Class sets:</b> Forgotten Royal Set. 4 worn: HP +60, Max Attack +3, Max Magic +3, Max Taoism +3.</li><li class="rare"><b>Hollow Crown Set</b> (5 pieces, boss drops only): 2 worn: HP +108; 3 worn: Max Defense +5, Max Magic Defense +5; 4 worn: Max Attack +6; 5 worn: HP +203, Max Attack +6, Max Defense +5, Max Magic Defense +5.</li><li><b>Materials:</b> Hollow Dust, Lost Soul, Cursed Iron, Royal Fragment, Queen&#x27;s Tear, Hollow Crown Shard, Hollow Steel, Spirit Essence.</li><li><b>Potions:</b> Spirit Recovery Potion.</li><li><b>Treasures:</b> Malverin&#x27;s Sword, Malverin&#x27;s Sigil, Royal Forge Token, Velmora&#x27;s Crown, Arvath&#x27;s Seal, Royal Ledger.</li><li><b>Every monster here can drop:</b> Gold 70 33%, Potions 20%, The Forgotten Kingdom materials 25%, The Forgotten Kingdom potions 1 in 20, The Forgotten Kingdom gear 1 in 300.</li></ul>
+  </details>
+</article>
+<article class="pack" id="rise-of-the-ancient-gods" data-lo="35" data-hi="65" style="--acc:#ffd27a">
+  <div class="pack-top">
+    <div class="pack-lv"><span>35</span><i>to</i><span>65</span></div>
+    <div class="pack-head">
+      <span class="kicker">Story Pack &middot; 8 lands</span>
+      <h3>Rise of the Ancient Gods</h3>
+      <p>Temples of sun, moon, earth and thunder, and the god who betrayed them all.</p>
+    </div>
+    
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="35"><td class="lv">35</td><td><b>Sanctuary of the Ancients</b><small>The Underworld Pathfinder (choice 12)</small></td><td><i>Safe town</i></td><td class="boss">&ndash;</td></tr><tr data-lv="35"><td class="lv">35</td><td><b>Valley of Broken Idols</b><small>A gate in Sanctuary of the Ancients</small></td><td>Broken Idol, Divine Wanderer</td><td class="boss">&ndash;</td></tr><tr data-lv="40"><td class="lv">40</td><td><b>Temple of the Crimson Sun</b><small>A gate in Valley of Broken Idols</small></td><td>Crimson Disciple, Sunfire Guardian</td><td class="boss">Aureth</td></tr><tr data-lv="45"><td class="lv">45</td><td><b>Temple of the Silver Moon</b><small>A gate in Temple of the Crimson Sun</small></td><td>Moonlight Spirit, Silver Temple Archer</td><td class="boss">Selunara</td></tr><tr data-lv="50"><td class="lv">50</td><td><b>Forgotten Earth Sanctuary</b><small>A gate in Temple of the Silver Moon</small></td><td>Earthbound Golem, Ancient Temple Knight</td><td class="boss">Tharom</td></tr><tr data-lv="55"><td class="lv">55</td><td><b>Citadel of Thunder</b><small>A gate in Forgotten Earth Sanctuary</small></td><td>Thunder Revenant, Celestial Executioner</td><td class="boss">Vaelkor</td></tr><tr data-lv="60"><td class="lv">60</td><td><b>Realm of Fallen Gods</b><small>A gate in Citadel of Thunder</small></td><td>Celestial Executioner, Fallen Seraph</td><td class="boss">&ndash;</td></tr><tr data-lv="65"><td class="lv">65</td><td><b>Throne of the Betrayer</b><small>A gate in Realm of Fallen Gods</small></td><td>Betrayer&#x27;s Champion, Fallen Seraph</td><td class="boss">Zerathion</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>14 pieces of Rise of the Ancient Gods gear</b> (level 60) for every class.</li><li><b>Class sets:</b> Godforged Set (Warrior), Godforged Set (Mage), Godforged Set (Taoist), Godforged Set (Assassin), Godforged Set (Archer), Godforged Set (Lancer), Godforged Set (Sorcerer). 2 worn: HP +92, Max Attack +4.</li><li class="rare"><b>Shattered Pantheon Set</b> (5 pieces, boss drops only): 2 worn: HP +139; 3 worn: Max Defense +6, Max Magic Defense +6; 4 worn: Max Attack +7; 5 worn: HP +260, Max Attack +7, Max Defense +6, Max Magic Defense +6.</li><li><b>Materials:</b> Ancient Stone, Sacred Dust, Sun Ember, Moon Essence, Divine Silk, Titan Ore, Storm Crystal, Divine Fragment, Fallen Feather, God Seal.</li><li><b>Every monster here can drop:</b> Gold 100 33%, Potions 20%, Storm Crystal 30%.</li></ul>
+  </details>
+</article>
+<article class="pack" id="forgotten-dragon" data-lo="100" data-hi="101" style="--acc:#ff8a5c">
+  <div class="pack-top">
+    <div class="pack-lv"><span>100</span><i>to</i><span>101</span></div>
+    <div class="pack-head">
+      <span class="kicker">Upgrade Pack 1 &middot; 2 lands</span>
+      <h3>Forgotten Dragon</h3>
+      <p>A forgotten citadel and the throne of the Ancient Dragon King.</p>
+    </div>
+    
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="100"><td class="lv">100</td><td><b>Forgotten Citadel</b><small>A gate in Forgotten Dragon Hollow</small></td><td>Bone Sentinel, Ruin Sorcerer, Grave Knight, Soul Leech</td><td class="boss">Forgotten Emperor</td></tr><tr data-lv="101"><td class="lv">101</td><td><b>Dragon Throne</b><small>A gate in Forgotten Citadel</small></td><td>Drake Guard, Magma Elemental, Flame Oracle, Dragon Spawn</td><td class="boss">Ancient Dragon King</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>56 pieces of Forgotten Dragon gear</b> (level 100) for every class.</li><li><b>Class sets:</b> Dragonfire Set, Celestial Storm Set, Sacred Spirit Set, Cinderfang Set, Emberflight Set, Ashenvajra Set, Necro Celestial Storm Set. 4 worn: HP +199, Max Attack +7.</li><li class="rare"><b>Dragon King&#x27;s Regalia</b> (5 pieces, boss drops only): 2 worn: HP +269; 3 worn: Max Defense +9, Max Magic Defense +9; 4 worn: Max Attack +11; 5 worn: HP +504, Max Attack +11, Max Defense +9, Max Magic Defense +9.</li><li><b>Treasures:</b> Ashen Token, Dragon Seal.</li><li><b>Every monster here can drop:</b> Gold 200 33%, Potions 20%, Forgotten Dragon gear 1 in 300.</li></ul>
+  </details>
+</article>
+<article class="pack" id="shadow-emperor" data-lo="107" data-hi="109" style="--acc:#b58cff">
+  <div class="pack-top">
+    <div class="pack-lv"><span>107</span><i>to</i><span>109</span></div>
+    <div class="pack-head">
+      <span class="kicker">Upgrade Pack 2 &middot; 3 lands</span>
+      <h3>Shadow Emperor</h3>
+      <p>An obsidian crypt, a shadow citadel and the Throne of Eclipse.</p>
+    </div>
+    
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="107"><td class="lv">107</td><td><b>Obsidian Crypt</b><small>A gate in Gate of Eclipse</small></td><td>Cursed Castellan, Dusk Revenant, Umbral Hound, Eclipse Warlock</td><td class="boss">Obsidian Matriarch</td></tr><tr data-lv="108"><td class="lv">108</td><td><b>Shadow Citadel</b><small>A gate in Obsidian Crypt</small></td><td>Hollow Knight, Shadow Binder, Citadel Watcher, Void Herald</td><td class="boss">Shadow Emperor</td></tr><tr data-lv="109"><td class="lv">109</td><td><b>Throne of Eclipse</b><small>A gate in Shadow Citadel</small></td><td>Throne Guardian, Nightglass Golem, Eclipse Devourer</td><td class="boss">Eclipse Avatar</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>70 pieces of Shadow Emperor gear</b> (level 107) for every class.</li><li><b>Class sets:</b> Warrior Eclipse Set, Mage Eclipse Set, Taoist Eclipse Set, Assassin Eclipse Set, Archer Eclipse Set, Lancer Eclipse Set, Sorcerer Eclipse Set. 4 worn: HP +220, Max Attack +7.</li><li class="rare"><b>Regalia of the Shadow Emperor</b> (5 pieces, boss drops only): 2 worn: HP +302; 3 worn: Max Defense +10, Max Magic Defense +10; 4 worn: Max Attack +12; 5 worn: HP +565, Max Attack +12, Max Defense +10, Max Magic Defense +10.</li><li><b>Every monster here can drop:</b> Gold 220 39%, Potions 24%, Shadow Emperor gear 1 in 255.</li></ul>
+  </details>
+</article>
+<article class="pack" id="celestial-war" data-lo="113" data-hi="117" style="--acc:#ffe27a">
+  <div class="pack-top">
+    <div class="pack-lv"><span>113</span><i>to</i><span>117</span></div>
+    <div class="pack-head">
+      <span class="kicker">Upgrade Pack 3 &middot; 4 lands</span>
+      <h3>Celestial War</h3>
+      <p>Sun against abyss against the stars, fought out over four lands.</p>
+    </div>
+    <div class="pack-pic"><img class="" src="assets/svm/eclipse-archon.webp" alt="Eclipse Archon" loading="lazy" width="320" height="320"></div>
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="113"><td class="lv">113</td><td><b>Sunspire Citadel</b><small>A gate in Skyfall Bridge</small></td><td>Sunspire Knight, Dawn Priest, Prism Golem, Halo Archer</td><td class="boss">Solar Justicar</td></tr><tr data-lv="114"><td class="lv">114</td><td><b>Abyssal Rift</b><small>A gate in Sunspire Citadel</small></td><td>Rift Impaler, Void Stalker, Abyssal Shaman, Dreadwing</td><td class="boss">Abyssal Sovereign</td></tr><tr data-lv="116"><td class="lv">116</td><td><b>Starvault Sanctum</b><small>A gate in Abyssal Rift</small></td><td>Astral Warden, Starlit Serpent, Comet Revenant, Nebula Seer</td><td class="boss">Astral Devourer</td></tr><tr data-lv="117"><td class="lv">117</td><td><b>Throne of the Eclipse</b><small>A gate in Starvault Sanctum</small></td><td>Eclipse Harbinger, Twilight Executioner</td><td class="boss">Eclipse Archon</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>126 pieces of Celestial War gear</b> (level 113) for every class.</li><li><b>Class sets:</b> Dawnforged Set, Starweaver Set, Moonbound Set, Nightfall Set, Sunflight Set, Heavenbound Set, Necro Starweaver Set, Celestial Eclipse Set (Warrior), Celestial Eclipse Set (Mage), Celestial Eclipse Set (Taoist), Celestial Eclipse Set (Assassin), Celestial Eclipse Set (Archer), Celestial Eclipse Set (Lancer), Celestial Eclipse Set (Sorcerer). 4 worn: HP +239, Max Attack +8.</li><li class="rare"><b>Archon&#x27;s Starfall Set</b> (5 pieces, boss drops only): 2 worn: HP +335; 3 worn: Max Defense +10, Max Magic Defense +10; 4 worn: Max Attack +13; 5 worn: HP +629, Max Attack +13, Max Defense +10, Max Magic Defense +10.</li><li><b>Every monster here can drop:</b> Gold 220 66%, Potions 40%, Celestial War gear 1 in 150.</li></ul>
+  </details>
+</article>
+<article class="pack" id="celestial-kingdom" data-lo="121" data-hi="124" style="--acc:#fff1b8">
+  <div class="pack-top">
+    <div class="pack-lv"><span>121</span><i>to</i><span>124</span></div>
+    <div class="pack-head">
+      <span class="kicker">Upgrade Pack 4 &middot; 3 lands</span>
+      <h3>Celestial Kingdom</h3>
+      <p>A sunken observatory and the sanctum of first light.</p>
+    </div>
+    <div class="pack-pic"><img class="" src="assets/svm/solarius.webp" alt="Solarius" loading="lazy" width="320" height="320"></div>
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="121"><td class="lv">121</td><td><b>Sunken Observatory</b><small>A gate in Aurelian Reach</small></td><td>Gilded Sentinel, Starfallen Archer</td><td class="boss">&ndash;</td></tr><tr data-lv="122"><td class="lv">122</td><td><b>Hall of Oaths</b><small>A gate in Sunken Observatory</small></td><td>Eclipse Knight, Gilded Sentinel</td><td class="boss">Seraphic Warden</td></tr><tr data-lv="124"><td class="lv">124</td><td><b>Sanctum of First Light</b><small>A gate in Hall of Oaths</small></td><td>Eclipse Knight, Starfallen Archer</td><td class="boss">Solarius</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>42 pieces of Celestial Kingdom gear</b> (level 121) for every class.</li><li><b>Class sets:</b> First Light Set (Warrior), First Light Set (Mage), First Light Set (Taoist), First Light Set (Assassin), First Light Set (Archer), First Light Set (Lancer), First Light Set (Sorcerer). 4 worn: HP +265, Max Attack +8.</li><li class="rare"><b>Radiant Seraph Set</b> (5 pieces, boss drops only): 2 worn: HP +366; 3 worn: Max Defense +11, Max Magic Defense +11; 4 worn: Max Attack +14; 5 worn: HP +686, Max Attack +14, Max Defense +11, Max Magic Defense +11.</li><li><b>Materials:</b> Aether Glass, Lumen Thread, Sunforged Fragment, Warden Seal, Eclipse Ash, Sunforged Core.</li><li><b>Potions:</b> Lumen Draught, Wardlight Tonic.</li><li><b>Every monster here can drop:</b> Gold 250 82%, Potions 50%, Celestial Kingdom materials 62%, Celestial Kingdom potions 12%, Celestial Kingdom gear 1 in 120.</li></ul>
+  </details>
+</article>
+<article class="pack" id="ashen-covenant" data-lo="126" data-hi="130" style="--acc:#ff9f6b">
+  <div class="pack-top">
+    <div class="pack-lv"><span>126</span><i>to</i><span>130</span></div>
+    <div class="pack-head">
+      <span class="kicker">Upgrade Pack 5 &middot; 4 lands</span>
+      <h3>Ashen Covenant</h3>
+      <p>Ember winds, drake nests and the vault of the oathbreaker.</p>
+    </div>
+    <div class="pack-pic"><img class="" src="assets/svm/marshal-varruk.webp" alt="Marshal Varruk" loading="lazy" width="320" height="320"></div>
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="126"><td class="lv">126</td><td><b>Emberwind Pass</b><small>A gate in Cinder Gate of the Covenant</small></td><td>Ashscale Drudge, Cinderwing Bat, Basalt Carapace</td><td class="boss">&ndash;</td></tr><tr data-lv="128"><td class="lv">128</td><td><b>Cinderscale Nest</b><small>A gate in Emberwind Pass</small></td><td>Nestwatch Drake, Cinderwing Bat</td><td class="boss">&ndash;</td></tr><tr data-lv="129"><td class="lv">129</td><td><b>Ashen Foundry</b><small>A gate in Cinderscale Nest</small></td><td>Furnace Salamander, Ashscale Drudge</td><td class="boss">&ndash;</td></tr><tr data-lv="130"><td class="lv">130</td><td><b>Oathbreaker Vault</b><small>A gate in Ashen Foundry</small></td><td>Oathbound Spearman, Cinderbound Seer</td><td class="boss">Marshal Varruk</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>49 pieces of Ashen Covenant gear</b> (level 126) for every class.</li><li><b>Class sets:</b> Oathbound Set (Warrior), Oathbound Set (Mage), Oathbound Set (Taoist), Oathbound Set (Assassin), Oathbound Set (Archer), Oathbound Set (Lancer), Oathbound Set (Sorcerer). 4 worn: HP +281, Max Attack +8.</li><li class="rare"><b>Oathbreaker&#x27;s Ember Set</b> (5 pieces, boss drops only): 2 worn: HP +393; 3 worn: Max Defense +12, Max Magic Defense +12; 4 worn: Max Attack +14; 5 worn: HP +737, Max Attack +14, Max Defense +12, Max Magic Defense +12.</li><li><b>Materials:</b> Sootiron Ore, Ember Membrane, Broken Oath Sigil, Living Ember, Drake Scale, Oathbrand Core, Regent Ember, Forged Sootiron.</li><li><b>Potions:</b> Ashguard Draught, Emberward Elixir.</li><li><b>Every monster here can drop:</b> Gold 250 82%, Potions 50%, Ashen Covenant materials 62%, Ashen Covenant potions 12%, Ashen Covenant gear 1 in 120.</li></ul>
+  </details>
+</article>
+<article class="pack" id="abyssal-kingdom" data-lo="133" data-hi="137" style="--acc:#5fc8ff">
+  <div class="pack-top">
+    <div class="pack-lv"><span>133</span><i>to</i><span>137</span></div>
+    <div class="pack-head">
+      <span class="kicker">Upgrade Pack 6 &middot; 4 lands</span>
+      <h3>Abyssal Kingdom</h3>
+      <p>Coral catacombs, a sunken citadel and the Leviathan Sovereign.</p>
+    </div>
+    <div class="pack-pic"><img class="" src="assets/svm/leviathan-sovereign.webp" alt="Leviathan Sovereign" loading="lazy" width="320" height="320"></div>
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="133"><td class="lv">133</td><td><b>Coral Catacombs</b><small>A gate in Abyssal Kingdom</small></td><td>Reef Stalker, Pearl Scarab, Brine Revenant, Silt Guardian</td><td class="boss">Tidebreaker General</td></tr><tr data-lv="134"><td class="lv">134</td><td><b>Sunken Citadel</b><small>A gate in Coral Catacombs</small></td><td>Trident Marauder, Kelp Witch, Deepwater Archer, Flooded Knight</td><td class="boss">Sunken Regent</td></tr><tr data-lv="136"><td class="lv">136</td><td><b>Trench of Whispers</b><small>A gate in Sunken Citadel</small></td><td>Echo Eel, Trench Lurker, Abyssal Seer, Void Angler</td><td class="boss">Whispering Colossus</td></tr><tr data-lv="137"><td class="lv">137</td><td><b>Abyssal Throne</b><small>A gate in Trench of Whispers</small></td><td>Throne Warder, Royal Drowned Guard</td><td class="boss">Leviathan Sovereign</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>56 pieces of Abyssal Kingdom gear</b> (level 133) for every class.</li><li><b>Class sets:</b> Tideforged Set (Warrior), Tideforged Set (Mage), Tideforged Set (Taoist), Tideforged Set (Assassin), Tideforged Set (Archer), Tideforged Set (Lancer), Tideforged Set (Sorcerer). 4 worn: HP +305, Max Attack +9.</li><li class="rare"><b>Leviathan Sovereign Set</b> (5 pieces, boss drops only): 2 worn: HP +425; 3 worn: Max Defense +12, Max Magic Defense +12; 4 worn: Max Attack +15; 5 worn: HP +797, Max Attack +15, Max Defense +12, Max Magic Defense +12.</li><li><b>Every monster here can drop:</b> Gold 280 82%, Potions 50%, Abyssal Kingdom gear 1 in 120.</li></ul>
+  </details>
+</article>
+<article class="pack" id="infernal-realm" data-lo="139" data-hi="143" style="--acc:#ff6b5c">
+  <div class="pack-top">
+    <div class="pack-lv"><span>139</span><i>to</i><span>143</span></div>
+    <div class="pack-head">
+      <span class="kicker">Upgrade Pack 7 &middot; 4 lands</span>
+      <h3>Infernal Realm</h3>
+      <p>Obsidian tunnels, molten foundries and the Infernal Throne.</p>
+    </div>
+    <div class="pack-pic"><img class="" src="assets/svm/infernal-sovereign.webp" alt="Infernal Sovereign" loading="lazy" width="320" height="320"></div>
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="139"><td class="lv">139</td><td><b>Obsidian Tunnels</b><small>A gate in Infernal Realm</small></td><td>Flame Cultist, Lava Slime, Charred Guardian, Obsidian Wraith</td><td class="boss">Forge Tyrant</td></tr><tr data-lv="141"><td class="lv">141</td><td><b>Infernal Foundry</b><small>A gate in Obsidian Tunnels</small></td><td>Molten Golem, Infernal Archer, Magma Serpent, Furnace Sentinel</td><td class="boss">Molten Behemoth</td></tr><tr data-lv="142"><td class="lv">142</td><td><b>Magma Sanctum</b><small>A gate in Infernal Foundry</small></td><td>Pyre Witch, Ashbound Knight, Sulfur Fiend, Flame Revenant</td><td class="boss">Ashen Archon</td></tr><tr data-lv="143"><td class="lv">143</td><td><b>Infernal Throne</b><small>A gate in Magma Sanctum</small></td><td>Lava Drake, Doom Herald</td><td class="boss">Infernal Sovereign</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>56 pieces of Infernal Realm gear</b> (level 139) for every class.</li><li><b>Class sets:</b> Infernal Set (Warrior), Infernal Set (Mage), Infernal Set (Taoist), Infernal Set (Assassin), Infernal Set (Archer), Infernal Set (Lancer), Infernal Set (Sorcerer). 4 worn: HP +326, Max Attack +9.</li><li class="rare"><b>Infernal Sovereign Set</b> (5 pieces, boss drops only): 2 worn: HP +453; 3 worn: Max Defense +13, Max Magic Defense +13; 4 worn: Max Attack +16; 5 worn: HP +850, Max Attack +16, Max Defense +13, Max Magic Defense +13.</li><li><b>Every monster here can drop:</b> Gold 280 82%, Potions 50%, Infernal Realm gear 1 in 120.</li></ul>
+  </details>
+</article>
+<article class="pack" id="kingdom-of-demons" data-lo="140" data-hi="150" style="--acc:#ff5c8a">
+  <div class="pack-top">
+    <div class="pack-lv"><span>140</span><i>to</i><span>150</span></div>
+    <div class="pack-head">
+      <span class="kicker">Story Pack &middot; 6 lands</span>
+      <h3>Kingdom of Demons</h3>
+      <p>The ashen wasteland, the demon city and Azrath on the Emperor&#x27;s Throne.</p>
+    </div>
+    
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="140"><td class="lv">140</td><td><b>Ashen Wasteland</b><small>The Underworld Pathfinder (choice 13)</small></td><td>Blood Legionnaire, Soul Harvester</td><td class="boss">Malakar</td></tr><tr data-lv="142"><td class="lv">142</td><td><b>Demon City</b><small>A gate in Ashen Wasteland</small></td><td>Blood Legionnaire, Magma Colossus</td><td class="boss">&ndash;</td></tr><tr data-lv="144"><td class="lv">144</td><td><b>Hellfire Prison</b><small>A gate in Demon City</small></td><td>Magma Colossus, Soul Harvester</td><td class="boss">Ignaroth</td></tr><tr data-lv="146"><td class="lv">146</td><td><b>Abyssal Caverns</b><small>A gate in Hellfire Prison</small></td><td>Abyss Widow, Soul Harvester</td><td class="boss">Zerath</td></tr><tr data-lv="148"><td class="lv">148</td><td><b>Temple of Blood</b><small>A gate in Abyssal Caverns</small></td><td>Blood Legionnaire, Abyss Widow</td><td class="boss">Vorgath</td></tr><tr data-lv="150"><td class="lv">150</td><td><b>Emperor&#x27;s Throne</b><small>A gate in Temple of Blood</small></td><td>Magma Colossus, Blood Legionnaire</td><td class="boss">Azrath</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>56 pieces of Kingdom of Demons gear</b> (level 145) for every class.</li><li><b>Class sets:</b> Hellforged Set (Warrior), Hellforged Set (Mage), Hellforged Set (Taoist), Hellforged Set (Assassin), Hellforged Set (Archer), Hellforged Set (Lancer), Hellforged Set (Sorcerer). 4 worn: HP +456, Max Attack +12.</li><li class="rare"><b>Demon Emperor&#x27;s Set</b> (5 pieces, boss drops only): 2 worn: HP +640; 3 worn: Max Defense +16, Max Magic Defense +16; 4 worn: Max Attack +20; 5 worn: HP +1200, Max Attack +20, Max Defense +16, Max Magic Defense +16.</li><li><b>Materials:</b> Demon Horn, Soul Ash, Hellfire Ember, Abyss Silk, Blood Iron.</li><li><b>Treasures:</b> Malakar&#x27;s Banner, Ignaroth&#x27;s Heart, Zerath&#x27;s Soul Lantern, Vorgath&#x27;s Fang, Azrath&#x27;s Crown.</li><li><b>Every monster here can drop:</b> Gold 300 82%, Potions 50%, Kingdom of Demons materials 62%, Kingdom of Demons gear 1 in 120.</li></ul>
+  </details>
+</article>
+<article class="pack" id="frozen-dominion" data-lo="145" data-hi="150" style="--acc:#a8ecff">
+  <div class="pack-top">
+    <div class="pack-lv"><span>145</span><i>to</i><span>150</span></div>
+    <div class="pack-head">
+      <span class="kicker">Upgrade Pack 8 &middot; 5 lands</span>
+      <h3>Frozen Dominion</h3>
+      <p>From the Frostgate Outpost to the Dragon Sanctuary of Vaelthyr.</p>
+    </div>
+    <div class="pack-pic"><img class="" src="assets/svm/vaelthyr.webp" alt="Vaelthyr" loading="lazy" width="320" height="320"></div>
+  </div>
+  <details>
+    <summary>Lands, monsters, bosses and loot</summary>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Lv</th><th>Land &amp; way in</th><th>Monsters</th><th>Boss</th></tr></thead>
+      <tbody><tr data-lv="145"><td class="lv">145</td><td><b>Frostgate Outpost</b><small>The Underworld Pathfinder (choice 8)</small></td><td>Frost Wolf, Snow Wraith, Glacier Beetle, Icebound Archer</td><td class="boss">Pale Huntsman</td></tr><tr data-lv="146"><td class="lv">146</td><td><b>Glacial Pass</b><small>A gate in Frostgate Outpost</small></td><td>Frostbound Soldier, Shiver Spider, Winter Shaman, Rime Golem</td><td class="boss">Crypt Queen Ysra</td></tr><tr data-lv="147"><td class="lv">147</td><td><b>Icebound Crypt</b><small>A gate in Glacial Pass</small></td><td>Frozen Revenant, Glacial Serpent, Blizzard Harpy, Icefang Stalker</td><td class="boss">Frost Titan Korr</td></tr><tr data-lv="149"><td class="lv">149</td><td><b>Frozen Citadel</b><small>A gate in Icebound Crypt</small></td><td>Crypt Guardian, Frost Sorcerer, Winter Executioner, Ice Colossus</td><td class="boss">Winter Regent</td></tr><tr data-lv="150"><td class="lv">150</td><td><b>Dragon Sanctuary</b><small>A gate in Frozen Citadel</small></td><td>Citadel Sentinel, Dragonkin Frostguard</td><td class="boss">Vaelthyr</td></tr></tbody></table></div>
+    <h4>Loot</h4>
+    <ul class="loot"><li><b>56 pieces of Frozen Dominion gear</b> (level 145) for every class.</li><li><b>Class sets:</b> Frostbound Set (Warrior), Frostbound Set (Mage), Frostbound Set (Taoist), Frostbound Set (Assassin), Frostbound Set (Archer), Frostbound Set (Lancer), Frostbound Set (Sorcerer). 4 worn: HP +347, Max Attack +10.</li><li class="rare"><b>Eternal Frost Set</b> (5 pieces, boss drops only): 2 worn: HP +487; 3 worn: Max Defense +13, Max Magic Defense +13; 4 worn: Max Attack +17; 5 worn: HP +913, Max Attack +17, Max Defense +13, Max Magic Defense +13.</li><li><b>Every monster here can drop:</b> Gold 300 82%, Potions 50%, Frozen Dominion gear 1 in 120.</li></ul>
+  </details>
+</article></div>
+    </div>
+  </section>
+
+  <section class="s3" id="bosses">
+    <div class="wrap">
+      <span class="eyebrow3">Throne rooms</span>
+      <h2>All 46 bosses</h2>
+      <p class="lead3">Bosses come back after 30 to 120 minutes. They call in helpers, hit faster when hurt and fly into a rage near the end.
+        Only bosses drop the pieces of the rare 5-piece sets.</p>
+      <div class="bosses"><div class="bcard" data-lv="25" style="--acc:#7fe3ff"><span class="blv">Lv 25</span><h4>Grumak</h4><p class="where">Frostfang Valley &middot; Frozen Souls</p><p class="drops">Gold 2500 always, Potions always, Frozen Souls materials always, Frozen Souls gear 17%, Winter Court Set piece 1 in 40 per piece</p></div><div class="bcard" data-lv="30" style="--acc:#7fe3ff"><span class="blv">Lv 30</span><h4>Serynth</h4><p class="where">Glacial Caverns &middot; Frozen Souls</p><p class="drops">Gold 2800 always, Potions always, Frozen Souls materials always, Frozen Souls gear 17%, Winter Court Set piece 1 in 40 per piece</p></div><div class="bcard" data-lv="30" style="--acc:#4fd6c4"><span class="blv">Lv 30</span><h4>Captain Morvane</h4><p class="where">Smuggler&#x27;s Caverns &middot; Empire of the Deep</p><p class="drops">Gold 2800 always, Potions always, Empire of the Deep materials always, Empire of the Deep gear 17%, Tidecrown Set piece 1 in 40 per piece, Morvane&#x27;s Compass 25%</p></div><div class="bcard has-pic" data-lv="35" style="--acc:#9fb4ff"><div class="bpic"><img class="" src="assets/svm/lord-malverin.webp" alt="Lord Malverin" loading="lazy" width="320" height="320"></div><span class="blv">Lv 35</span><h4>Lord Malverin</h4><p class="where">Abandoned Catacombs &middot; The Forgotten Kingdom</p><p class="drops">Gold 3500 always, Potions always, The Forgotten Kingdom materials always, The Forgotten Kingdom gear 17%, Hollow Crown Set piece 1 in 40 per piece, Malverin&#x27;s Sword 25%, Malverin&#x27;s Sigil 25%</p></div><div class="bcard" data-lv="40" style="--acc:#7fe3ff"><span class="blv">Lv 40</span><h4>Lord Vaelthorn</h4><p class="where">Frozen Soul Temple &middot; Frozen Souls</p><p class="drops">Gold 4000 always, Potions always, Frozen Souls materials always, Frozen Souls gear 17%, Winter Court Set piece 1 in 40 per piece, Vaelthorn&#x27;s Seal 25%</p></div><div class="bcard" data-lv="40" style="--acc:#4fd6c4"><span class="blv">Lv 40</span><h4>Nerithyss</h4><p class="where">Coral Labyrinth &middot; Empire of the Deep</p><p class="drops">Gold 4000 always, Potions always, Empire of the Deep materials always, Empire of the Deep gear 17%, Tidecrown Set piece 1 in 40 per piece, Nerithyss&#x27;s Pearl 25%</p></div><div class="bcard has-pic" data-lv="40" style="--acc:#9fb4ff"><div class="bpic"><img class="" src="assets/svm/gaoler.webp" alt="Gaoler" loading="lazy" width="320" height="320"></div><span class="blv">Lv 40</span><h4>Gaoler</h4><p class="where">Royal Prison &middot; The Forgotten Kingdom</p><p class="drops">Gold 4000 always, Potions always, The Forgotten Kingdom materials always, The Forgotten Kingdom gear 17%, Hollow Crown Set piece 1 in 40 per piece, Royal Forge Token 25%</p></div><div class="bcard" data-lv="40" style="--acc:#ffd27a"><span class="blv">Lv 40</span><h4>Aureth</h4><p class="where">Temple of the Crimson Sun &middot; Rise of the Ancient Gods</p><p class="drops">Gold 4000 always, Potions always, Rise of the Ancient Gods materials always, Rise of the Ancient Gods gear 17%, Shattered Pantheon Set piece 1 in 25</p></div><div class="bcard has-pic" data-lv="45" style="--acc:#9fb4ff"><div class="bpic"><img class="" src="assets/svm/queen-velmora.webp" alt="Queen Velmora" loading="lazy" width="320" height="320"></div><span class="blv">Lv 45</span><h4>Queen Velmora</h4><p class="where">Cursed Royal Palace &middot; The Forgotten Kingdom</p><p class="drops">Gold 4400 always, Potions always, The Forgotten Kingdom materials always, The Forgotten Kingdom gear 17%, Hollow Crown Set piece 1 in 40 per piece, Velmora&#x27;s Crown 25%</p></div><div class="bcard" data-lv="45" style="--acc:#ffd27a"><span class="blv">Lv 45</span><h4>Selunara</h4><p class="where">Temple of the Silver Moon &middot; Rise of the Ancient Gods</p><p class="drops">Gold 4400 always, Potions always, Rise of the Ancient Gods materials always, Rise of the Ancient Gods gear 17%, Shattered Pantheon Set piece 1 in 25</p></div><div class="bcard" data-lv="50" style="--acc:#ffd27a"><span class="blv">Lv 50</span><h4>Tharom</h4><p class="where">Forgotten Earth Sanctuary &middot; Rise of the Ancient Gods</p><p class="drops">Gold 5000 always, Potions always, Rise of the Ancient Gods materials always, Rise of the Ancient Gods gear 17%, Shattered Pantheon Set piece 1 in 25</p></div><div class="bcard" data-lv="55" style="--acc:#7fe3ff"><span class="blv">Lv 55</span><h4>Queen Iskavara</h4><p class="where">Throne of Eternal Ice &middot; Frozen Souls</p><p class="drops">Gold 8400 always, Potions always, Frozen Souls materials always, Frozen Souls gear 25%, Winter Court Set piece 1 in 25 per piece, Iskavara&#x27;s Journal 25%, Iskavara&#x27;s Crown 25%</p></div><div class="bcard" data-lv="55" style="--acc:#4fd6c4"><span class="blv">Lv 55</span><h4>Emperor Thalorr</h4><p class="where">Throne of the Deep &middot; Empire of the Deep</p><p class="drops">Gold 8400 always, Potions always, Empire of the Deep materials always, Empire of the Deep gear 25%, Tidecrown Set piece 1 in 25 per piece, Thalorr&#x27;s Crown 25%</p></div><div class="bcard has-pic" data-lv="55" style="--acc:#9fb4ff"><div class="bpic"><img class="" src="assets/svm/king-arvath.webp" alt="King Arvath" loading="lazy" width="320" height="320"></div><span class="blv">Lv 55</span><h4>King Arvath</h4><p class="where">Hollow Throne &middot; The Forgotten Kingdom</p><p class="drops">Gold 8400 always, Potions always, The Forgotten Kingdom materials always, The Forgotten Kingdom gear 25%, Hollow Crown Set piece 1 in 25 per piece, Arvath&#x27;s Seal 25%, Royal Ledger 25%</p></div><div class="bcard" data-lv="55" style="--acc:#ffd27a"><span class="blv">Lv 55</span><h4>Vaelkor</h4><p class="where">Citadel of Thunder &middot; Rise of the Ancient Gods</p><p class="drops">Gold 5600 always, Potions always, Rise of the Ancient Gods materials always, Rise of the Ancient Gods gear 17%, Shattered Pantheon Set piece 1 in 25</p></div><div class="bcard" data-lv="65" style="--acc:#ffd27a"><span class="blv">Lv 65</span><h4>Zerathion</h4><p class="where">Throne of the Betrayer &middot; Rise of the Ancient Gods</p><p class="drops">Gold 9800 always, Potions always, Rise of the Ancient Gods materials always, Rise of the Ancient Gods gear 25%, Shattered Pantheon Set piece 1 in 25</p></div><div class="bcard" data-lv="100" style="--acc:#ff8a5c"><span class="blv">Lv 100</span><h4>Forgotten Emperor</h4><p class="where">Forgotten Citadel &middot; Forgotten Dragon</p><p class="drops">Gold 10000 always, Potions always, Forgotten Dragon gear 17%, Dragon King&#x27;s Regalia piece 1 in 40 per piece, Ashen Token 25%</p></div><div class="bcard" data-lv="101" style="--acc:#ff8a5c"><span class="blv">Lv 101</span><h4>Ancient Dragon King</h4><p class="where">Dragon Throne &middot; Forgotten Dragon</p><p class="drops">Gold 15000 always, Potions always, Forgotten Dragon gear 25%, Dragon King&#x27;s Regalia piece 1 in 25 per piece, Dragon Seal 25%</p></div><div class="bcard" data-lv="107" style="--acc:#b58cff"><span class="blv">Lv 107</span><h4>Obsidian Matriarch</h4><p class="where">Obsidian Crypt &middot; Shadow Emperor</p><p class="drops">Gold 11000 always, Potions always, Shadow Emperor gear 17%, Regalia of the Shadow Emperor piece 1 in 40 per piece</p></div><div class="bcard" data-lv="108" style="--acc:#b58cff"><span class="blv">Lv 108</span><h4>Shadow Emperor</h4><p class="where">Shadow Citadel &middot; Shadow Emperor</p><p class="drops">Gold 11000 always, Potions always, Shadow Emperor gear 17%, Regalia of the Shadow Emperor piece 1 in 40 per piece</p></div><div class="bcard" data-lv="109" style="--acc:#b58cff"><span class="blv">Lv 109</span><h4>Eclipse Avatar</h4><p class="where">Throne of Eclipse &middot; Shadow Emperor</p><p class="drops">Gold 16800 always, Potions always, Shadow Emperor gear 25%, Regalia of the Shadow Emperor piece 1 in 25 per piece</p></div><div class="bcard has-pic" data-lv="113" style="--acc:#ffe27a"><div class="bpic"><img class="" src="assets/svm/solar-justicar.webp" alt="Solar Justicar" loading="lazy" width="320" height="320"></div><span class="blv">Lv 113</span><h4>Solar Justicar</h4><p class="where">Sunspire Citadel &middot; Celestial War</p><p class="drops">Gold 11200 always, Potions always, Celestial War gear 17%, Archon&#x27;s Starfall Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="114" style="--acc:#ffe27a"><div class="bpic"><img class="" src="assets/svm/abyssal-sovereign.webp" alt="Abyssal Sovereign" loading="lazy" width="320" height="320"></div><span class="blv">Lv 114</span><h4>Abyssal Sovereign</h4><p class="where">Abyssal Rift &middot; Celestial War</p><p class="drops">Gold 11200 always, Potions always, Celestial War gear 17%, Archon&#x27;s Starfall Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="116" style="--acc:#ffe27a"><div class="bpic"><img class="" src="assets/svm/astral-devourer.webp" alt="Astral Devourer" loading="lazy" width="320" height="320"></div><span class="blv">Lv 116</span><h4>Astral Devourer</h4><p class="where">Starvault Sanctum &middot; Celestial War</p><p class="drops">Gold 11200 always, Potions always, Celestial War gear 17%, Archon&#x27;s Starfall Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="117" style="--acc:#ffe27a"><div class="bpic"><img class="" src="assets/svm/eclipse-archon.webp" alt="Eclipse Archon" loading="lazy" width="320" height="320"></div><span class="blv">Lv 117</span><h4>Eclipse Archon</h4><p class="where">Throne of the Eclipse &middot; Celestial War</p><p class="drops">Gold 17500 always, Potions always, Celestial War gear 25%, Archon&#x27;s Starfall Set piece 1 in 25 per piece</p></div><div class="bcard has-pic" data-lv="122" style="--acc:#fff1b8"><div class="bpic"><img class="" src="assets/svm/seraphic-warden.webp" alt="Seraphic Warden" loading="lazy" width="320" height="320"></div><span class="blv">Lv 122</span><h4>Seraphic Warden</h4><p class="where">Hall of Oaths &middot; Celestial Kingdom</p><p class="drops">Gold 12000 always, Potions always, Celestial Kingdom materials always, Celestial Kingdom gear 17%, Radiant Seraph Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="124" style="--acc:#fff1b8"><div class="bpic"><img class="" src="assets/svm/solarius.webp" alt="Solarius" loading="lazy" width="320" height="320"></div><span class="blv">Lv 124</span><h4>Solarius</h4><p class="where">Sanctum of First Light &middot; Celestial Kingdom</p><p class="drops">Gold 17500 always, Potions always, Celestial Kingdom materials always, Celestial Kingdom gear 25%, Radiant Seraph Set piece 1 in 25 per piece</p></div><div class="bcard has-pic" data-lv="130" style="--acc:#ff9f6b"><div class="bpic"><img class="" src="assets/svm/marshal-varruk.webp" alt="Marshal Varruk" loading="lazy" width="320" height="320"></div><span class="blv">Lv 130</span><h4>Marshal Varruk</h4><p class="where">Oathbreaker Vault &middot; Ashen Covenant</p><p class="drops">Gold 20000 always, Potions always, Ashen Covenant materials always, Ashen Covenant gear 25%, Oathbreaker&#x27;s Ember Set piece 1 in 25 per piece</p></div><div class="bcard has-pic" data-lv="133" style="--acc:#5fc8ff"><div class="bpic"><img class="" src="assets/svm/tidebreaker-general.webp" alt="Tidebreaker General" loading="lazy" width="320" height="320"></div><span class="blv">Lv 133</span><h4>Tidebreaker General</h4><p class="where">Coral Catacombs &middot; Abyssal Kingdom</p><p class="drops">Gold 13000 always, Potions always, Abyssal Kingdom gear 17%, Leviathan Sovereign Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="134" style="--acc:#5fc8ff"><div class="bpic"><img class="" src="assets/svm/sunken-regent.webp" alt="Sunken Regent" loading="lazy" width="320" height="320"></div><span class="blv">Lv 134</span><h4>Sunken Regent</h4><p class="where">Sunken Citadel &middot; Abyssal Kingdom</p><p class="drops">Gold 13000 always, Potions always, Abyssal Kingdom gear 17%, Leviathan Sovereign Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="136" style="--acc:#5fc8ff"><div class="bpic"><img class="" src="assets/svm/whispering-colossus.webp" alt="Whispering Colossus" loading="lazy" width="320" height="320"></div><span class="blv">Lv 136</span><h4>Whispering Colossus</h4><p class="where">Trench of Whispers &middot; Abyssal Kingdom</p><p class="drops">Gold 14000 always, Potions always, Abyssal Kingdom gear 17%, Leviathan Sovereign Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="137" style="--acc:#5fc8ff"><div class="bpic"><img class="" src="assets/svm/leviathan-sovereign.webp" alt="Leviathan Sovereign" loading="lazy" width="320" height="320"></div><span class="blv">Lv 137</span><h4>Leviathan Sovereign</h4><p class="where">Abyssal Throne &middot; Abyssal Kingdom</p><p class="drops">Gold 20000 always, Potions always, Abyssal Kingdom gear 25%, Leviathan Sovereign Set piece 1 in 25 per piece</p></div><div class="bcard has-pic" data-lv="139" style="--acc:#ff6b5c"><div class="bpic"><img class="" src="assets/svm/forge-tyrant.webp" alt="Forge Tyrant" loading="lazy" width="320" height="320"></div><span class="blv">Lv 139</span><h4>Forge Tyrant</h4><p class="where">Obsidian Tunnels &middot; Infernal Realm</p><p class="drops">Gold 14000 always, Potions always, Infernal Realm gear 17%, Infernal Sovereign Set piece 1 in 40 per piece</p></div><div class="bcard" data-lv="140" style="--acc:#ff5c8a"><span class="blv">Lv 140</span><h4>Malakar</h4><p class="where">Ashen Wasteland &middot; Kingdom of Demons</p><p class="drops">Gold 14000 always, Potions always, Kingdom of Demons materials always, Kingdom of Demons gear 17%, Demon Emperor&#x27;s Set piece 1 in 25, Malakar&#x27;s Banner 25%</p></div><div class="bcard has-pic" data-lv="141" style="--acc:#ff6b5c"><div class="bpic"><img class="" src="assets/svm/molten-behemoth.webp" alt="Molten Behemoth" loading="lazy" width="320" height="320"></div><span class="blv">Lv 141</span><h4>Molten Behemoth</h4><p class="where">Infernal Foundry &middot; Infernal Realm</p><p class="drops">Gold 14000 always, Potions always, Infernal Realm gear 17%, Infernal Sovereign Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="142" style="--acc:#ff6b5c"><div class="bpic"><img class="" src="assets/svm/ashen-archon.webp" alt="Ashen Archon" loading="lazy" width="320" height="320"></div><span class="blv">Lv 142</span><h4>Ashen Archon</h4><p class="where">Magma Sanctum &middot; Infernal Realm</p><p class="drops">Gold 14000 always, Potions always, Infernal Realm gear 17%, Infernal Sovereign Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="143" style="--acc:#ff6b5c"><div class="bpic"><img class="" src="assets/svm/infernal-sovereign.webp" alt="Infernal Sovereign" loading="lazy" width="320" height="320"></div><span class="blv">Lv 143</span><h4>Infernal Sovereign</h4><p class="where">Infernal Throne &middot; Infernal Realm</p><p class="drops">Gold 20000 always, Potions always, Infernal Realm gear 25%, Infernal Sovereign Set piece 1 in 25 per piece</p></div><div class="bcard" data-lv="144" style="--acc:#ff5c8a"><span class="blv">Lv 144</span><h4>Ignaroth</h4><p class="where">Hellfire Prison &middot; Kingdom of Demons</p><p class="drops">Gold 14000 always, Potions always, Kingdom of Demons materials always, Kingdom of Demons gear 17%, Demon Emperor&#x27;s Set piece 1 in 25, Ignaroth&#x27;s Heart 25%</p></div><div class="bcard has-pic" data-lv="145" style="--acc:#a8ecff"><div class="bpic"><img class="" src="assets/svm/pale-huntsman.webp" alt="Pale Huntsman" loading="lazy" width="320" height="320"></div><span class="blv">Lv 145</span><h4>Pale Huntsman</h4><p class="where">Frostgate Outpost &middot; Frozen Dominion</p><p class="drops">Gold 14000 always, Potions always, Frozen Dominion gear 17%, Eternal Frost Set piece 1 in 40 per piece</p></div><div class="bcard" data-lv="146" style="--acc:#ff5c8a"><span class="blv">Lv 146</span><h4>Zerath</h4><p class="where">Abyssal Caverns &middot; Kingdom of Demons</p><p class="drops">Gold 15000 always, Potions always, Kingdom of Demons materials always, Kingdom of Demons gear 17%, Demon Emperor&#x27;s Set piece 1 in 25, Zerath&#x27;s Soul Lantern 25%</p></div><div class="bcard has-pic" data-lv="146" style="--acc:#a8ecff"><div class="bpic"><img class="" src="assets/svm/crypt-queen-ysra.webp" alt="Crypt Queen Ysra" loading="lazy" width="320" height="320"></div><span class="blv">Lv 146</span><h4>Crypt Queen Ysra</h4><p class="where">Glacial Pass &middot; Frozen Dominion</p><p class="drops">Gold 15000 always, Potions always, Frozen Dominion gear 17%, Eternal Frost Set piece 1 in 40 per piece</p></div><div class="bcard has-pic" data-lv="147" style="--acc:#a8ecff"><div class="bpic"><img class="" src="assets/svm/frost-titan-korr.webp" alt="Frost Titan Korr" loading="lazy" width="320" height="320"></div><span class="blv">Lv 147</span><h4>Frost Titan Korr</h4><p class="where">Icebound Crypt &middot; Frozen Dominion</p><p class="drops">Gold 15000 always, Potions always, Frozen Dominion gear 17%, Eternal Frost Set piece 1 in 40 per piece</p></div><div class="bcard" data-lv="148" style="--acc:#ff5c8a"><span class="blv">Lv 148</span><h4>Vorgath</h4><p class="where">Temple of Blood &middot; Kingdom of Demons</p><p class="drops">Gold 15000 always, Potions always, Kingdom of Demons materials always, Kingdom of Demons gear 17%, Demon Emperor&#x27;s Set piece 1 in 25, Vorgath&#x27;s Fang 25%</p></div><div class="bcard has-pic" data-lv="149" style="--acc:#a8ecff"><div class="bpic"><img class="" src="assets/svm/winter-regent.webp" alt="Winter Regent" loading="lazy" width="320" height="320"></div><span class="blv">Lv 149</span><h4>Winter Regent</h4><p class="where">Frozen Citadel &middot; Frozen Dominion</p><p class="drops">Gold 15000 always, Potions always, Frozen Dominion gear 17%, Eternal Frost Set piece 1 in 40 per piece</p></div><div class="bcard" data-lv="150" style="--acc:#ff5c8a"><span class="blv">Lv 150</span><h4>Azrath</h4><p class="where">Emperor&#x27;s Throne &middot; Kingdom of Demons</p><p class="drops">Gold 20000 always, Potions always, Kingdom of Demons materials always, Kingdom of Demons gear 25%, Demon Emperor&#x27;s Set piece 1 in 25, Azrath&#x27;s Crown 25%</p></div><div class="bcard has-pic" data-lv="150" style="--acc:#a8ecff"><div class="bpic"><img class="" src="assets/svm/vaelthyr.webp" alt="Vaelthyr" loading="lazy" width="320" height="320"></div><span class="blv">Lv 150</span><h4>Vaelthyr</h4><p class="where">Dragon Sanctuary &middot; Frozen Dominion</p><p class="drops">Gold 20000 always, Potions always, Frozen Dominion gear 25%, Eternal Frost Set piece 1 in 25 per piece</p></div></div>
+    </div>
+  </section>
+
+  <section class="s3 svm3d" id="newlooks" style="background:none;border:0">
+    <div class="wrap">
+      <span class="eyebrow3">New &middot; 25 December 2026</span>
+      <h2>A whole new wardrobe</h2>
+      <p class="lead3">Every pack now has its own armour, weapons and icons, made for Souls-V-Myths 3D. Each armour set has its own shape and colours in the style of its class:
+        Warriors get extra plate, Mages long robes and Taoists layered vestments, and women get trousers, not just dresses. There are 45 new weapons, one sword, staff and fan or sceptre
+        for every pack plus the bonus Eclipse and Eternal weapons, and they show their new look on your back, in your hand and on the floor. Every helmet, necklace, bracelet, ring, belt,
+        pair of boots, relic, emblem and boss-set piece has a new icon too. The new looks are ready for Warrior, Mage and Taoist; Assassin, Archer, Lancer and Sorcerer are coming soon.</p>
+      <h3 class="strip-title">The new armour, in game</h3>
+      <p class="hint">Warrior, Mage and Taoist in each pack's set. Swipe or scroll sideways to see more.</p>
+      <div class="strip">
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack04.webp" alt="Celestial Kingdom armour for Warrior and Mage"><figcaption><b>Celestial Kingdom</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack05.webp" alt="Ashen Covenant armour"><figcaption><b>Ashen Covenant</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack06.webp" alt="Abyssal Kingdom armour"><figcaption><b>Abyssal Kingdom</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack07.webp" alt="Infernal Realm armour"><figcaption><b>Infernal Realm</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack08.webp" alt="Frozen Dominion armour"><figcaption><b>Frozen Dominion</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack09.webp" alt="The Forgotten Kingdom armour"><figcaption><b>The Forgotten Kingdom</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack10.webp" alt="Frozen Souls armour"><figcaption><b>Frozen Souls</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack11.webp" alt="Empire of the Deep armour"><figcaption><b>Empire of the Deep</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack12.webp" alt="Rise of the Ancient Gods armour"><figcaption><b>Rise of the Ancient Gods</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/armour-pack13.webp" alt="Kingdom of Demons armour"><figcaption><b>Kingdom of Demons</b></figcaption></figure>
+      </div>
+
+      <h3 class="strip-title">The new weapons</h3>
+      <p class="hint">One for each pack, from Pack 1 on the left to Pack 13 on the right.</p>
+      <div class="strip short">
+        <figure><img loading="lazy" src="assets/svm3d/weapons-W.webp" alt="The 13 new Warrior swords"><figcaption><b>Warrior swords</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/weapons-M.webp" alt="The 13 new Mage staffs"><figcaption><b>Mage staffs</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/weapons-T.webp" alt="The 13 new Taoist fans and sceptres"><figcaption><b>Taoist fans and sceptres</b></figcaption></figure>
+        <figure><img loading="lazy" src="assets/svm3d/bonus-weapons.webp" alt="Bonus Eclipse and Eternal weapons"><figcaption><b>Bonus weapons</b> &middot; Eclipse and Eternal sets</figcaption></figure>
+      </div>
+
+      <h3 class="strip-title">New icons for every piece</h3>
+      <p class="hint">Helmets, jewellery, belts, boots and boss sets &ndash; one row per pack, each in its own colours.</p>
+      <div class="strip">
+        <figure><img loading="lazy" src="assets/svm3d/gear-icons.webp" alt="All the new gear icons, one row per pack"><figcaption><b>Gear icons</b> &middot; Warrior, Mage and Taoist</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s3" id="gear">
+    <div class="wrap">
+      <span class="eyebrow3">Loot</span>
+      <h2>Gear &amp; sets</h2>
+      <p class="lead3">Every pack brings its own weapons, armour, helmets, jewellery, belts and boots for each class. Wear 4 pieces of a pack's class set for extra
+        health and attack. The rare boss sets give more with every piece you add, up to the full 5-piece bonus. Open a pack above to see its loot.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Pack</th><th>Gear level</th><th>Pieces</th><th>Rare boss set</th></tr></thead>
+        <tbody><tr><td><a href="#frozen-souls">Frozen Souls</a></td><td class="lv">40</td><td>27</td><td>Winter Court Set</td></tr><tr><td><a href="#empire-of-the-deep">Empire of the Deep</a></td><td class="lv">45</td><td>42</td><td>Tidecrown Set</td></tr><tr><td><a href="#the-forgotten-kingdom">The Forgotten Kingdom</a></td><td class="lv">45</td><td>20</td><td>Hollow Crown Set</td></tr><tr><td><a href="#rise-of-the-ancient-gods">Rise of the Ancient Gods</a></td><td class="lv">60</td><td>14</td><td>Shattered Pantheon Set</td></tr><tr><td><a href="#forgotten-dragon">Forgotten Dragon</a></td><td class="lv">100</td><td>56</td><td>Dragon King&#x27;s Regalia</td></tr><tr><td><a href="#shadow-emperor">Shadow Emperor</a></td><td class="lv">107</td><td>70</td><td>Regalia of the Shadow Emperor</td></tr><tr><td><a href="#celestial-war">Celestial War</a></td><td class="lv">113</td><td>126</td><td>Archon&#x27;s Starfall Set</td></tr><tr><td><a href="#celestial-kingdom">Celestial Kingdom</a></td><td class="lv">121</td><td>42</td><td>Radiant Seraph Set</td></tr><tr><td><a href="#ashen-covenant">Ashen Covenant</a></td><td class="lv">126</td><td>49</td><td>Oathbreaker&#x27;s Ember Set</td></tr><tr><td><a href="#abyssal-kingdom">Abyssal Kingdom</a></td><td class="lv">133</td><td>56</td><td>Leviathan Sovereign Set</td></tr><tr><td><a href="#infernal-realm">Infernal Realm</a></td><td class="lv">139</td><td>56</td><td>Infernal Sovereign Set</td></tr><tr><td><a href="#kingdom-of-demons">Kingdom of Demons</a></td><td class="lv">145</td><td>56</td><td>Demon Emperor&#x27;s Set</td></tr><tr><td><a href="#frozen-dominion">Frozen Dominion</a></td><td class="lv">145</td><td>56</td><td>Eternal Frost Set</td></tr></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="s3" id="soon">
+    <div class="wrap">
+      <span class="eyebrow3">Being built now</span>
+      <h2>Coming soon</h2>
+      <div class="soon">
+        <div><b>Oathfire Frontier</b><span>Levels 70&ndash;88</span><p>Five lands from the Stone Plains Ruins to the Ox Demon Temple, with 25 new monsters and 5 bosses.</p></div>
+        <div><b>Mirrored Realm</b><span>Levels 92&ndash;99</span><p>Three lands reached through a gate beyond the Ashen Bazaar, with 15 new monsters and 3 bosses.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><h4>Souls-V-Myths 3D</h4><p>The 3D server of Myths-V-Souls.<br>This is a fan project.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="classes.html">Classes</a></li><li><a href="world.html">World &amp; Story</a></li><li><a href="places.html">Caves &amp; Towns</a></li><li><a href="souls-v-myths.html">Souls-V-Myths 3D</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="https://discord.gg/CqRkMssDv" target="_blank">Discord</a></li><li><a href="features.html">Features</a></li><li><a href="news.html">News</a></li><li><a href="play.html">How to Play</a></li></ul></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var r=document.getElementById('lvl'), o=document.getElementById('lvlout'), q=document.getElementById('q3'), h=document.getElementById('hint3');
+  var packs=[].slice.call(document.querySelectorAll('.pack')), bc=[].slice.call(document.querySelectorAll('.bcard'));
+  var touched=false;
+  function run(){
+    var lv=+r.value, t=q.value.trim().toLowerCase(), n=0;
+    o.textContent = touched ? lv : 'all';
+    packs.forEach(function(p){
+      var lo=+p.dataset.lo, hi=+p.dataset.hi;
+      var okLv = !!t || !touched || (lv>=lo-5 && lv<=hi+5);
+      var okT = !t || p.textContent.toLowerCase().indexOf(t)>=0;
+      var ok = okLv && okT; if(ok) n++;
+      p.classList.toggle('dim', !ok); p.classList.toggle('hit', ok && (touched||!!t));
+      [].forEach.call(p.querySelectorAll('tr[data-lv]'), function(tr){
+        var l=+tr.dataset.lv; tr.classList.toggle('hit', (touched && Math.abs(l-lv)<=3) || (!!t && tr.textContent.toLowerCase().indexOf(t)>=0));
+      });
+      if(t && ok) p.querySelector('details').open = true;
+    });
+    bc.forEach(function(b){
+      var l=+b.dataset.lv, okT=!t || b.textContent.toLowerCase().indexOf(t)>=0;
+      b.classList.toggle('dim', !((!!t || !touched || Math.abs(l-lv)<=8) && okT));
+    });
+    h.textContent = (touched||t) ? (n ? n+' pack'+(n>1?'s':'')+' for you.' : 'No pack fits yet: try another level or word.') : '';
+  }
+  r.addEventListener('input', function(){ touched=true; run(); });
+  q.addEventListener('input', run);
+  document.getElementById('clear3').addEventListener('click', function(){ touched=false; r.value=150; q.value=''; run(); });
+  run();
+})();
+</script>
+</body>
+</html>
