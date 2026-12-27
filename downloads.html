@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Downloads | Myths-V-Souls</title>
+<meta name="description" content="Download the Myths-V-Souls 2D and Souls-V-Myths 3D launchers, plus the free Windows parts both games need.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/site.js" defer></script>
+<style>
+  .dl-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:24px; }
+  .dl-grid .card { display:flex; flex-direction:column; }
+  .dl-grid .card .buttons { margin-top:auto; padding-top:14px; display:flex; flex-wrap:wrap; gap:10px; }
+  .dl-meta { list-style:none; padding:0; margin:10px 0 0; }
+  .dl-meta li { padding:3px 0; }
+  .dl-tag { display:inline-block; font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; opacity:.75; margin-bottom:4px; }
+  td a { white-space:nowrap; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/logo.png" alt=""><span>Myths-V-Souls</span></a>
+    <input type="checkbox" id="nav" class="nav-toggle"><label for="nav" class="nav-button" aria-label="Menu">&#9776; Menu</label>
+    <nav><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="content.html">New Content</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="world.html">World &amp; Story</a></li>
+      <li><a href="places.html">Caves &amp; Towns</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="news.html">News</a></li>
+      <li><a href="play.html">How to Play</a></li>
+    <li><a href="market.html">Market</a></li><li><a href="guide.html">Guide</a></li><li><a href="hall.html">Hall of Fame</a></li><li><a href="souls-v-myths.html">Souls-V-Myths 3D</a></li><li><a href="downloads.html" aria-current="page">Downloads</a></li></ul></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero page">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <span class="eyebrow">Get the games</span>
+      <h1><span class="split-title">Downloads</span></h1>
+      <p class="tagline">Both launchers, direct links and the free Windows parts - all in one place.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Game launchers</h2>
+      <p class="lead">Each download is small. The launcher (autopatcher) then downloads the full game and keeps it up to date every time you open it.</p>
+      <div class="dl-grid">
+        <div class="card">
+          <span class="dl-tag">2D &middot; Legend of Mir 2</span>
+          <h3>Myths-V-Souls</h3>
+          <ul class="dl-meta">
+            <li><b>Starter download:</b> 103 MB (zip)</li>
+            <li><b>Full game:</b> about 14 GB, fetched by the launcher</li>
+            <li><b>Free space needed:</b> about 18 GB</li>
+            <li><b>Run:</b> Client.exe</li>
+          </ul>
+          <div class="buttons">
+            <a class="btn primary" href="https://f003.backblazeb2.com/file/mythsvsouls-patch/MythsVSouls-Starter.zip">Download 2D launcher (103 MB)</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="dl-tag">3D &middot; Unreal Engine 3</span>
+          <h3>Souls-V-Myths 3D</h3>
+          <ul class="dl-meta">
+            <li><b>Starter download:</b> 13 MB (zip)</li>
+            <li><b>Full game:</b> about 50 GB, fetched by the launcher</li>
+            <li><b>Free space needed:</b> about 55 GB</li>
+            <li><b>Run:</b> SVM3D-Launcher.exe</li>
+          </ul>
+          <div class="buttons">
+            <a class="btn primary" href="https://patch.mythsvsouls.com/3d-download/SVM3D-Launcher.zip">Download 3D launcher (13 MB)</a>
+            <a class="btn" href="https://patch.mythsvsouls.com/3d/SVM3D-Launcher.exe">Direct .exe</a>
+          </div>
+        </div>
+      </div>
+      <p class="note" style="margin-top:14px">Windows 10 or 11, 64-bit. Unzip into a folder of its own with plenty of free space - for example C:\Games\ - not inside Program Files. You can close a launcher part-way; it carries on where it left off next time.</p>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Windows parts you may need</h2>
+      <p class="lead">Free from Microsoft and NVIDIA. Install these once, before the first start. Most gaming PCs already have some of them.</p>
+      <div class="table-scroll">
+      <table>
+        <thead><tr><th>Download</th><th>Needed for</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://dotnet.microsoft.com/en-us/download/dotnet/8.0">.NET 8 Desktop Runtime (x64)</a></td><td>2D and 3D</td><td>Runs both launchers. Without it the launcher will not open. On the page, pick <b>.NET Desktop Runtime</b>, Windows <b>x64</b>.</td></tr>
+          <tr><td><a href="https://www.microsoft.com/en-us/download/details.aspx?id=35">DirectX End-User Runtime</a></td><td>2D and 3D</td><td>The older DirectX files both games use (DirectX 9 and 11 extras).</td></tr>
+          <tr><td><a href="https://aka.ms/vs/17/release/vc_redist.x64.exe">Visual C++ Redistributable 2015-2022 (x64)</a></td><td>3D</td><td>Needed by the 3D game. If the game says MSVCP140.dll is missing, install this.</td></tr>
+          <tr><td><a href="https://www.nvidia.com/en-us/drivers/physx/physx-9-13-0604-legacy-driver/">NVIDIA PhysX Legacy System Software</a></td><td>3D</td><td>Physics for the 3D game. Works on any graphics card, not only NVIDIA.</td></tr>
+          <tr><td><a href="https://patch.mythsvsouls.com/3d-download/SVM3D-Extras-UE3Redist.exe">3D all-in-one extras (21 MB)</a></td><td>3D</td><td>The 3D engine's own installer: puts in the DirectX, PhysX and Visual C++ parts in one go.</td></tr>
+          <tr><td><a href="https://developer.microsoft.com/en-us/microsoft-edge/webview2/">WebView2 Runtime</a></td><td>2D</td><td>Shows the 2D launcher's news page. Already on most Windows 10 and 11 PCs.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="reveal">
+    <div class="wrap">
+      <h2>Quick start</h2>
+      <ol class="steps">
+        <li><b>Install the Windows parts</b> above for the game you want (once).</li>
+        <li><b>Download the launcher</b> and unzip it into its own folder.</li>
+        <li><b>Run the launcher.</b> Wait for the bar to fill - the first download is the big one - then click <b>PLAY</b>.</li>
+        <li><b>To update later,</b> just run the launcher again. It only downloads what has changed.</li>
+        <li><b>Stuck?</b> Ask on our <a href="https://discord.gg/CqRkMssDv" target="_blank">Discord</a>.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div><h4>Myths-V-Souls</h4><p>A Legend of Mir 2 server built on Crystal 2.3 Evolution.<br>Legend of Mir 2 is a trademark of its owners. This is a fan project.</p></div>
+    <div><h4>Explore</h4><ul><li><a href="content.html">New Content</a></li><li><a href="classes.html">Classes</a></li><li><a href="world.html">World &amp; Story</a></li><li><a href="places.html">Caves &amp; Towns</a></li></ul></div>
+    <div><h4>Play</h4><ul><li><a href="https://discord.gg/CqRkMssDv" target="_blank">Discord</a></li><li><a href="downloads.html">Downloads</a></li><li><a href="news.html">News</a></li><li><a href="play.html">How to Play</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
