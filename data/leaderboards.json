@@ -1,13 +1,8 @@
 {
-  "updated": "2026-12-24T18:22:23.0417303+00:00",
+  "updated": "2027-01-02T18:56:13.0073062+00:00",
   "lords": [],
   "killbook": [],
   "parley": [],
-  "champion": [
-    {
-      "Name": "GMmighty",
-      "Points": 10
-    }
-  ],
+  "champion": [],
   "rush": "The gauntlet record is blank. Ask the Keeper to try the Boss Rush - three bosses, ten minutes, one hero."
 }
